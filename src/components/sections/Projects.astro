@@ -1,0 +1,1059 @@
+---
+import type { Project } from '../../data/projects';
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+
+// Sort by date descending
+const sortedProjects = [...projects]
+  .filter(p => p.visible)
+  .sort((a, b) => new Date(b.date_start).getTime() - new Date(a.date_start).getTime());
+
+function formatDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  return new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(date);
+}
+
+const yearsExp = new Date().getFullYear() - 2021;
+---
+
+<section id="portfolio" class="portfolio-section">
+  <!-- Animated background -->
+  <div class="animated-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="particles">
+      {Array.from({length: 20}, (_, i) => (
+        <div class="particle" style={`--i: ${i + 1}`}></div>
+      ))}
+    </div>
+  </div>
+
+  <div class="portfolio-container">
+    <!-- Section Header -->
+    <div class="section-header" id="portfolio-header">
+      <div class="header-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>Portfolio</span>
+      </div>
+      <h2 class="section-title">
+        <span class="title-line">Mes</span>
+        <span class="title-line">Projets</span>
+      </h2>
+      <p class="section-description">Découvrez mon parcours à travers mes créations</p>
+    </div>
+
+    <!-- Book view (desktop) -->
+    <div class="portfolio-content book-view" id="portfolio-content">
+      <!-- Story Panel -->
+      <div class="story-panel">
+        <div class="story-card">
+          <div class="story-header">
+            <div class="story-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3>Mon Parcours</h3>
+          </div>
+
+          <div class="story-timeline">
+            <div class="timeline-item" style="animation-delay: 0.2s">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <p>Tout a commencé avec une simple curiosité pour le code et la création d'expériences numériques...</p>
+              </div>
+            </div>
+            <div class="timeline-item" style="animation-delay: 0.4s">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-year">Aujourd'hui</span>
+                <p>Chaque projet marque une étape dans mon évolution en tant que développeur.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-cta">
+            <div class="cta-icon">📖</div>
+            <p>Et ce n'est que le début de l'aventure...</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">{sortedProjects.length}</div>
+              <div class="stat-label">Projets</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">{yearsExp}+</div>
+              <div class="stat-label">Années</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book -->
+      <div class="wrapper" id="book-wrapper">
+        <!-- Cover -->
+        <div class="cover cover-left" id="book-cover">
+          <div class="cover-content">
+            <img src="/cv/img/top-secret-logo.png" alt="Top Secret" class="top-secret" onerror="this.style.display='none'" />
+            <img src="/cv/img/confidential-logo.png" alt="Confidential" class="confidential" onerror="this.style.display='none'" />
+            <h1 class="cover-title">Mes<br>Projets</h1>
+            <h1 class="cover-title-vertical">MES PROJETS</h1>
+          </div>
+          <button class="cover-btn" id="open-book-btn" aria-label="Ouvrir le livre">Ouvrir →</button>
+          <img src="/src/assets/images/flip_book_edge_shading.webp" alt="" class="edge-shading" onerror="this.style.display='none'" />
+        </div>
+        <div class="cover cover-right">
+          <img src="/src/assets/images/flip_book_edge_shading.webp" alt="" class="edge-shading" onerror="this.style.display='none'" />
+        </div>
+
+
+        <div class="book" id="book">
+          <!-- Page 1: Table of contents (front) / Project 1 details (back) -->
+          <div class="book-page page-right" id="page-1" style="z-index: 20;">
+            <div class="page-front">
+              <div class="page-content">
+                <h2 class="sommaire-title">Sommaire</h2>
+                <div class="table-of-contents">
+                  {sortedProjects.map((project, idx) => (
+                    <div class="toc-item">
+                      <span class="project-name">{project.name}</span>
+                      <span class="page-number">Page {idx + 1}</span>
+                    </div>
+                  ))}
+                </div>
+                <span class="nextprev-btn" data-page="1">→</span>
+              </div>
+            </div>
+            <div class="page-back">
+              <div class="page-content">
+                {sortedProjects[0] && (
+                  <div class="project-content">
+                    <h2>{sortedProjects[0].name}</h2>
+                    <p>{sortedProjects[0].description}</p>
+                    <div class="project-details">
+                      <div class="date">
+                        {formatDate(sortedProjects[0].date_start)} - {sortedProjects[0].date_end ? formatDate(sortedProjects[0].date_end) : 'En cours'}
+                      </div>
+                      <div class="technologies">
+                        {sortedProjects[0].technologies.map(tech => (
+                          <span class="tech-badge">{tech}</span>
+                        ))}
+                      </div>
+                      <div class="project-links">
+                        {sortedProjects[0].github_url && (
+                          <a href={sortedProjects[0].github_url} target="_blank" class="project-link github-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            GitHub
+                          </a>
+                        )}
+                        {sortedProjects[0].demo_url && (
+                          <a href={sortedProjects[0].demo_url} target="_blank" class="project-link demo-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            Démo
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <span class="nextprev-btn back" data-page="1">←</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project pages -->
+          {sortedProjects.slice(1).map((project, index) => {
+            const prevProject = sortedProjects[index]; // project before this one
+            const pageNum = index + 2;
+            const zIndex = 20 - pageNum + 1;
+            return (
+              <div class="book-page page-right" id={`page-${pageNum}`} style={`z-index: ${zIndex};`}>
+                <div class="page-front">
+                  <div class="page-content">
+                    <!-- Gallery of previous project -->
+                    <h3 class="gallery-title">{prevProject.name}</h3>
+                    <div class="project-gallery">
+                      {prevProject.images.map((img, imgIdx) => (
+                        <div class="gallery-item">
+                          <img src={img} alt={`${prevProject.name} - ${imgIdx + 1}`} onerror="this.src='/cv/img/my-profile-img.jpg'" />
+                        </div>
+                      ))}
+                    </div>
+                    <span class="nextprev-btn" data-page={pageNum}>→</span>
+                  </div>
+                </div>
+                <div class="page-back">
+                  <div class="page-content">
+                    <div class="project-content">
+                      <h2>{project.name}</h2>
+                      <p>{project.description}</p>
+                      <div class="project-details">
+                        <div class="date">
+                          {formatDate(project.date_start)} - {project.date_end ? formatDate(project.date_end) : 'En cours'}
+                        </div>
+                        <div class="technologies">
+                          {project.technologies.map(tech => (
+                            <span class="tech-badge">{tech}</span>
+                          ))}
+                        </div>
+                        <div class="project-links">
+                          {project.github_url && (
+                            <a href={project.github_url} target="_blank" class="project-link github-link">
+                              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                              GitHub
+                            </a>
+                          )}
+                          {project.demo_url && (
+                            <a href={project.demo_url} target="_blank" class="project-link demo-link">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                              Démo
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <span class="nextprev-btn back" data-page={pageNum}>←</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+
+          <!-- Last page: gallery of last project (front) / End page (back) -->
+          {sortedProjects.length > 1 && (
+            <div class="book-page page-right" id={`page-${sortedProjects.length + 1}`} style={`z-index: ${20 - sortedProjects.length};`}>
+              <div class="page-front">
+                <div class="page-content">
+                  <h3 class="gallery-title">{sortedProjects[sortedProjects.length - 1].name}</h3>
+                  <div class="project-gallery">
+                    {sortedProjects[sortedProjects.length - 1].images.map((img, imgIdx) => (
+                      <div class="gallery-item">
+                        <img src={img} alt={`${sortedProjects[sortedProjects.length - 1].name} - ${imgIdx + 1}`} onerror="this.src='/cv/img/my-profile-img.jpg'" />
+                      </div>
+                    ))}
+                  </div>
+                  <span class="nextprev-btn" data-page={sortedProjects.length + 1}>→</span>
+                </div>
+              </div>
+              <div class="page-back">
+                <div class="page-content">
+                  <div class="end-section">
+                    <h2>Fin des projets</h2>
+                    <p>Merci d'avoir parcouru mon portfolio</p>
+                    <p>N'hésitez pas à me contacter pour plus d'informations.</p>
+                    <button class="close-book-btn" id="close-book-btn">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                      Fermer le book
+                    </button>
+                  </div>
+                  <span class="nextprev-btn back" data-page={sortedProjects.length + 1}>←</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile view -->
+    <div class="mobile-projects-view" id="mobile-projects-view">
+      <div class="mobile-sommaire">
+        <h3 class="mobile-sommaire-title">Sommaire</h3>
+        <div class="mobile-project-list">
+          {sortedProjects.map((project, index) => (
+            <button class={`mobile-project-item ${index === 0 ? 'active' : ''}`} data-index={index}>
+              <span class="project-number">{index + 1}</span>
+              <span class="project-name">{project.name}</span>
+              <span class="project-arrow">→</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="mobile-single-card" id="mobile-card-container">
+        {sortedProjects.map((project, index) => (
+          <div class={`mobile-project-card ${index === 0 ? 'active' : ''}`} data-index={index}>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <div class="mobile-date">
+              {formatDate(project.date_start)} - {project.date_end ? formatDate(project.date_end) : 'En cours'}
+            </div>
+            <div class="mobile-techs">
+              {project.technologies.map(tech => (
+                <span class="tech-badge">{tech}</span>
+              ))}
+            </div>
+            <div class="mobile-links">
+              {project.github_url && (
+                <a href={project.github_url} target="_blank" class="project-link github-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              )}
+              {project.demo_url && (
+                <a href={project.demo_url} target="_blank" class="project-link demo-link">Démo</a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.portfolio-section {
+  min-height: 100vh;
+  padding: 8rem 0;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);
+}
+
+.animated-background {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  animation: float 25s infinite ease-in-out;
+}
+
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--blue-main) 0%, transparent 70%);
+  top: -10%; left: -10%;
+}
+
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--blue-light) 0%, transparent 70%);
+  bottom: -15%; right: -10%;
+  animation-delay: 8s;
+}
+
+.orb-3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--blue-main) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 16s;
+}
+
+.particles { position: absolute; width: 100%; height: 100%; overflow: hidden; }
+
+.particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: var(--blue-light);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: particleFloat 15s infinite ease-in-out;
+  animation-delay: calc(var(--i) * 0.3s);
+  left: calc(5% * var(--i));
+  top: calc(5% * var(--i));
+}
+
+.portfolio-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 6rem;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-header.visible { opacity: 1; transform: translateY(0); }
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--blue-light);
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.header-badge svg { width: 20px; height: 20px; }
+
+.section-title {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.title-line {
+  display: block;
+  background: linear-gradient(135deg, #fff 0%, var(--blue-light) 50%, var(--blue-main) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.title-line:nth-child(1) { animation-delay: 0.2s; }
+.title-line:nth-child(2) { animation-delay: 0.35s; }
+
+.section-description {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.portfolio-content {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  gap: 4rem;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.portfolio-content.visible { opacity: 1; transform: translateY(0); }
+
+/* Story Panel */
+.story-panel { position: sticky; top: 2rem; align-self: start; }
+
+.story-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.story-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.story-icon {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, var(--blue-main), var(--blue-light));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-icon svg { width: 24px; height: 24px; color: white; }
+.story-header h3 { font-size: 1.75rem; font-weight: 700; color: white; margin: 0; }
+
+.story-timeline { margin-bottom: 2rem; }
+
+.timeline-item {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.timeline-dot {
+  width: 12px; height: 12px;
+  background: var(--blue-main);
+  border-radius: 50%;
+  margin-top: 0.5rem;
+  box-shadow: 0 0 0 4px var(--c-blue-subtle);
+  flex-shrink: 0;
+}
+
+.timeline-content { flex: 1; }
+.timeline-year {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--blue-light);
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--c-blue-subtle);
+  border-radius: 1rem;
+}
+
+.timeline-content p { color: rgba(255, 255, 255, 0.7); line-height: 1.6; margin: 0; }
+
+.story-cta {
+  background: rgba(30, 168, 231, 0.05);
+  border: 1px solid var(--c-blue-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cta-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.story-cta p { color: rgba(255, 255, 255, 0.8); line-height: 1.6; margin: 0; font-weight: 500; }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.stat-value { font-size: 2.5rem; font-weight: 800; color: var(--blue-light); margin-bottom: 0.5rem; }
+.stat-label { font-size: 0.875rem; color: rgba(255, 255, 255, 0.6); font-weight: 500; }
+
+
+
+
+/* BOOK */
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 550px;
+  perspective: 2000px;
+}
+
+.book {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  z-index: 15;
+}
+
+.cover {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--blue-deep) 0%, #0a1628 50%, var(--bg-dark) 100%);
+  box-shadow: 0 0.6rem 1rem rgba(0, 0, 0, 0.4);
+}
+
+.cover-left {
+  left: 50%;
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(.645, .045, .355, 1);
+  z-index: 30;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.cover-left.opened { transform: rotateY(-180deg); }
+
+
+.cover-left.opened .cover-content,
+.cover-left.opened .cover-btn,
+.cover-left.closing .cover-content,
+.cover-left.closing .cover-btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease 0.4s;
+}
+
+.cover-right {
+  right: 0;
+  border-radius: 0;
+}
+
+
+
+
+
+
+
+
+.cover-content {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 2;
+  transition: opacity 0.2s ease;
+}
+
+.top-secret, .confidential {
+  max-width: 120px;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.cover-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: white;
+  text-align: center;
+  line-height: 1.1;
+  text-shadow: 0 0 20px rgba(61, 206, 255, 0.5);
+}
+
+.cover-title-vertical {
+  display: none;
+  writing-mode: vertical-rl;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.2em;
+}
+
+.edge-shading {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-btn {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.5rem;
+  background: rgba(61, 206, 255, 0.2);
+  border: 1px solid rgba(61, 206, 255, 0.4);
+  border-radius: 8px;
+  color: var(--blue-light);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease, opacity 0.2s ease;
+  z-index: 10;
+}
+
+.cover-btn:hover {
+  background: rgba(61, 206, 255, 0.3);
+  box-shadow: 0 0 20px rgba(61, 206, 255, 0.3);
+}
+
+/* Book pages */
+.book-page {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #fff, #ddd);
+  box-shadow: 0 0.6rem 1rem rgba(0, 0, 0, 0.2);
+  right: 0;
+  transform-style: preserve-3d;
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(.645, .045, .355, 1);
+}
+
+.book-page.turn { transform: rotateY(-180deg); }
+
+.page-front, .page-back {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--color-bg-white);
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-front { transform: rotateY(0deg); }
+.page-back { transform: rotateY(180deg); }
+
+.page-content {
+  width: calc(100% - 4rem);
+  height: calc(100% - 4rem);
+  padding: 2rem;
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+  overflow: auto;
+  position: relative;
+}
+
+.nextprev-btn {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  user-select: none;
+}
+
+.nextprev-btn:hover { background-color: var(--color-primary-dark); transform: scale(1.1); }
+.nextprev-btn.back { right: auto; left: 1rem; }
+
+/* Book content styles */
+.sommaire-title { color: var(--color-primary-dark); margin-bottom: 1.5rem; font-size: 1.5rem; }
+
+.table-of-contents { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.toc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px dotted rgba(0,0,0,0.1);
+  font-size: 0.9rem;
+}
+
+.page-number { color: var(--color-text-muted); font-style: italic; }
+
+.project-content h2 { color: var(--color-primary-dark); margin-bottom: 1rem; font-size: 1.4rem; }
+.project-content p { color: #333; line-height: 1.6; margin-bottom: 1rem; font-size: 0.9rem; }
+
+.project-details { margin-top: 1rem; }
+
+.date { color: var(--color-text-muted); font-style: italic; margin-bottom: 1rem; font-size: 0.85rem; }
+
+.technologies { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+.tech-badge {
+  padding: 0.3rem 0.65rem;
+  background: linear-gradient(135deg, var(--c-blue-subtle), rgba(30, 168, 231, 0.05));
+  border: 1px solid var(--c-blue-border);
+  border-radius: 0.5rem;
+  color: var(--color-primary-dark);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.project-links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.project-link:hover { transform: translateY(-2px); }
+.github-link { background: linear-gradient(135deg, #24292e, #1a1e22); }
+.demo-link { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); }
+
+.gallery-title { color: var(--color-primary-dark); margin-bottom: 1rem; font-size: 1.2rem; }
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.gallery-item {
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: rgba(0,0,0,0.05);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img { transform: scale(1.05); }
+
+.end-section {
+  text-align: center;
+  padding: 2rem;
+}
+
+.end-section h2 { color: var(--color-primary-dark); margin-bottom: 1rem; }
+.end-section p { color: #666; margin-bottom: 0.75rem; }
+
+.close-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.close-book-btn:hover { background: var(--color-primary-dark); transform: translateY(-2px); }
+
+/* Mobile view */
+.mobile-projects-view { display: none; }
+
+.mobile-sommaire { margin-bottom: 2rem; }
+.mobile-sommaire-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.mobile-project-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.mobile-project-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+  text-align: left;
+  width: 100%;
+}
+
+.mobile-project-item.active,
+.mobile-project-item:hover {
+  border-color: var(--blue-light);
+  background: rgba(61, 206, 255, 0.1);
+  color: white;
+}
+
+.project-number {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(61, 206, 255, 0.1);
+  border: 1px solid rgba(61, 206, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue-light);
+  flex-shrink: 0;
+}
+
+.project-name { flex: 1; }
+.project-arrow { color: var(--blue-light); }
+
+.mobile-project-card {
+  display: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  color: white;
+}
+
+.mobile-project-card.active { display: block; }
+.mobile-project-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--blue-light); }
+.mobile-project-card p { color: rgba(255, 255, 255, 0.7); line-height: 1.6; margin-bottom: 1rem; }
+
+.mobile-date { color: rgba(255, 255, 255, 0.4); font-style: italic; font-size: 0.9rem; margin-bottom: 1rem; }
+
+.mobile-techs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.mobile-techs .tech-badge { background: rgba(61, 206, 255, 0.1); color: var(--blue-light); border-color: rgba(61, 206, 255, 0.2); }
+
+.mobile-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+@media (max-width: 1024px) {
+  .portfolio-content { grid-template-columns: 1fr; }
+  .book-view { display: none; }
+  .mobile-projects-view { display: block; }
+}
+
+@media (max-width: 768px) {
+  .portfolio-section { padding: 5rem 0; overflow-x: hidden; }
+  .section-title { font-size: 3.5rem; }
+  .portfolio-container { padding: 0 1.5rem; }
+  .mobile-project-card { padding: 1.5rem; }
+}
+
+@media (max-width: 576px) {
+  .section-title { font-size: 2.5rem; }
+  .section-description { font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .portfolio-section { padding: 4rem 0; }
+  .portfolio-container { padding: 0 1rem; }
+  .mobile-project-card { padding: 1rem; }
+  .mobile-project-card h3 { font-size: 1.25rem; }
+  .mobile-project-item { padding: 0.875rem 1rem; }
+}
+
+@media (max-width: 360px) {
+  .section-title { font-size: 2rem; }
+  .mobile-project-card { padding: 0.875rem; }
+}
+</style>
+
+<script>
+  // Portfolio header animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.05 });
+
+  const header = document.getElementById('portfolio-header');
+  const content = document.getElementById('portfolio-content');
+  if (header) observer.observe(header);
+  if (content) observer.observe(content);
+
+  // Book functionality
+  const totalPages = document.querySelectorAll('.book-page').length;
+  const turnedPages: boolean[] = new Array(totalPages).fill(false);
+
+  function getPageEl(pageNum: number): HTMLElement | null {
+    return document.getElementById(`page-${pageNum}`);
+  }
+
+  function updateZIndex() {
+    const pages = document.querySelectorAll('.book-page.page-right');
+    pages.forEach((page, i) => {
+      (page as HTMLElement).style.zIndex = String(turnedPages[i] ? 20 + i : 20 - i);
+    });
+  }
+
+  const openBookBtn = document.getElementById('open-book-btn');
+  const coverLeft = document.querySelector('.cover-left') as HTMLElement | null;
+  const bookWrapper = document.getElementById('book-wrapper');
+
+  function openCover() {
+    if (!coverLeft) return;
+    coverLeft.classList.add('opened');
+    setTimeout(() => {
+      if (openBookBtn) (openBookBtn as HTMLElement).style.display = 'none';
+    }, 600);
+    setTimeout(() => { coverLeft.style.zIndex = '10'; }, 1000);
+  }
+
+  function closeCover() {
+    if (!coverLeft) return;
+    coverLeft.classList.add('closing');
+    coverLeft.style.zIndex = '30';
+    coverLeft.classList.remove('opened');
+    setTimeout(() => {
+      coverLeft.classList.remove('closing');
+      if (openBookBtn) (openBookBtn as HTMLElement).style.display = '';
+    }, 500);
+  }
+
+  // Clic sur la cover (fermée) → ouverture
+  coverLeft?.addEventListener('click', () => {
+    if (!coverLeft.classList.contains('opened')) openCover();
+  });
+
+  // Clic sur la moitié gauche du wrapper (cover ouverte, hors pages) → fermeture
+  bookWrapper?.addEventListener('click', (e) => {
+    if (!coverLeft?.classList.contains('opened')) return;
+    if ((e.target as HTMLElement).closest('.book-page')) return;
+    const rect = bookWrapper.getBoundingClientRect();
+    if (e.clientX - rect.left < rect.width / 2) closeCover();
+  });
+
+  // Page turn buttons
+  document.querySelectorAll('.nextprev-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pageAttr = btn.getAttribute('data-page');
+      if (!pageAttr) return;
+      const pageNum = parseInt(pageAttr);
+      const idx = pageNum - 1;
+      turnedPages[idx] = !turnedPages[idx];
+
+      const pageEl = getPageEl(pageNum);
+      if (pageEl) {
+        if (turnedPages[idx]) {
+          pageEl.classList.add('turn');
+        } else {
+          pageEl.classList.remove('turn');
+        }
+      }
+
+      setTimeout(updateZIndex, 500);
+    });
+  });
+
+  // Close book button
+  document.getElementById('close-book-btn')?.addEventListener('click', () => {
+    const pages = document.querySelectorAll('.book-page');
+    const total = pages.length;
+
+    for (let i = total - 1; i >= 0; i--) {
+      setTimeout(() => {
+        if (turnedPages[i]) {
+          turnedPages[i] = false;
+          const pageEl = getPageEl(i + 1);
+          pageEl?.classList.remove('turn');
+          setTimeout(updateZIndex, 500);
+        }
+      }, (total - 1 - i) * 150);
+    }
+
+    setTimeout(closeCover, total * 150 + 500);
+  });
+
+  updateZIndex();
+
+  // Mobile project selector
+  document.querySelectorAll('.mobile-project-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const index = item.getAttribute('data-index');
+      document.querySelectorAll('.mobile-project-item').forEach(i => i.classList.remove('active'));
+      document.querySelectorAll('.mobile-project-card').forEach(c => c.classList.remove('active'));
+      item.classList.add('active');
+      document.querySelector(`.mobile-project-card[data-index="${index}"]`)?.classList.add('active');
+    });
+  });
+</script>

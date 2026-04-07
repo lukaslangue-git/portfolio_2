@@ -1,0 +1,255 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================
+   PALETTE — Single source of truth
+   ========================================= */
+:root {
+  /* === Primary blue === */
+  --c-blue: #1EA8E7;
+  --c-blue-light: #3DCEFF;
+  --c-blue-deep: #184D8C;
+  --c-blue-glow: rgba(30, 168, 231, 0.4);
+  --c-blue-subtle: rgba(30, 168, 231, 0.1);
+  --c-blue-border: rgba(61, 206, 255, 0.15);
+
+  /* === Secondary violet === */
+  --c-violet: #A259FF;
+  --c-violet-light: #C084FF;
+  --c-violet-deep: #7C3AED;
+  --c-violet-glow: rgba(162, 89, 255, 0.4);
+  --c-violet-subtle: rgba(162, 89, 255, 0.1);
+  --c-violet-border: rgba(162, 89, 255, 0.2);
+
+  /* === Backgrounds === */
+  --c-bg: #0D1117;
+  --c-bg-2: #161B22;
+  --c-bg-3: #1C2333;
+  --c-card: rgba(255, 255, 255, 0.03);
+  --c-card-hover: rgba(255, 255, 255, 0.06);
+
+  /* === Text === */
+  --c-text: #FFFFFF;
+  --c-text-muted: #A3B3C2;
+  --c-text-subtle: rgba(255, 255, 255, 0.55);
+
+  /* === Borders === */
+  --c-border: rgba(61, 206, 255, 0.1);
+  --c-border-violet: rgba(162, 89, 255, 0.2);
+
+  /* === Gradients (reusable) === */
+  --gradient-primary: linear-gradient(135deg, var(--c-blue) 0%, var(--c-violet) 100%);
+  --gradient-text: linear-gradient(to right, var(--c-blue), var(--c-blue-light), var(--c-violet));
+
+  /* === Glows === */
+  --glow-blue: 0 0 20px rgba(30, 168, 231, 0.4);
+  --glow-violet: 0 0 20px rgba(162, 89, 255, 0.4);
+  --glow-blue-strong: 0 0 40px rgba(61, 206, 255, 0.5);
+
+  /* === Legacy aliases (keep for backward compat with existing components) === */
+  --bg-dark: var(--c-bg);
+  --bg-secondary-dark: var(--c-bg-2);
+  --blue-main: var(--c-blue);
+  --blue-light: var(--c-blue-light);
+  --blue-deep: var(--c-blue-deep);
+  --accent-purple: var(--c-violet);
+  --accent-green: var(--c-blue-light);
+  --text-dark: var(--c-text);
+  --text-secondary-dark: var(--c-text-muted);
+  --bg: var(--c-bg);
+  --bg-secondary: var(--c-bg-2);
+  --text: var(--c-text);
+  --text-secondary: var(--c-text-muted);
+
+  /* === Book component aliases === */
+  --color-primary: var(--c-blue);
+  --color-primary-dark: var(--c-blue-deep);
+  --color-primary-light: var(--c-blue-light);
+  --color-bg-white: #FFFFFF;
+  --color-bg-black: var(--c-bg);
+  --color-text-main: #111827;
+  --color-text-light: var(--c-text);
+  --color-text-muted: var(--c-text-muted);
+  --color-danger: #EF4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(61, 206, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(61, 206, 255, 0.5);
+}
+
+/* Text gradient utility */
+.text-gradient {
+  background: linear-gradient(to right, var(--blue-main), var(--blue-light), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glow text */
+.glow-text {
+  text-shadow: 0 0 10px rgba(30, 168, 231, 0.5);
+}
+
+/* Keyframe animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(61, 206, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(61, 206, 255, 0.6);
+  }
+}
+
+@keyframes twinkleSlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes twinkleMedium {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes twinkleFast {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(80px, -60px) scale(1.1); }
+  50% { transform: translate(-60px, 80px) scale(0.9); }
+  75% { transform: translate(60px, 60px) scale(1.05); }
+}
+
+@keyframes floatOrb3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  25% { transform: translate(calc(-50% + 80px), calc(-50% - 60px)) scale(1.1); }
+  50% { transform: translate(calc(-50% - 60px), calc(-50% + 80px)) scale(0.9); }
+  75% { transform: translate(calc(-50% + 60px), calc(-50% + 60px)) scale(1.05); }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(-100vh) translateX(100px);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30, 168, 231, 0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(30, 168, 231, 0); }
+}
+
+@keyframes titleSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Global responsive baseline ── */
+html, body { overflow-x: hidden; }
+img, video, svg { max-width: 100%; height: auto; }
+
+@media (max-width: 768px) {
+  ::-webkit-scrollbar { display: none; }
+}

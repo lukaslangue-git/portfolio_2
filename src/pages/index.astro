@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Formation from '../components/sections/Formation.astro';
+import Experience from '../components/sections/Experience.astro';
+import Projects from '../components/sections/Projects.astro';
+import Contact from '../components/sections/Contact.astro';
+import CV from '../components/sections/CV.astro';
+
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { experiences } from '../data/experiences';
+import { formations } from '../data/formations';
+---
+
+<Layout title={`${profile.name} — Portfolio`}>
+  <Navbar profile={profile} />
+
+  <main class="main-content">
+    <Hero profile={profile} />
+    <About profile={profile} />
+    <Formation formations={formations} />
+    <Experience experiences={experiences} />
+    <Projects projects={projects} />
+    <Contact profile={profile} />
+    <CV
+      profile={profile}
+      formations={formations}
+      experiences={experiences}
+      projects={projects}
+    />
+  </main>
+
+  <Footer profile={profile} />
+</Layout>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg { max-width: 100%; }
+
+  .main-content {
+    margin-left: 240px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  @media (max-width: 768px) {
+    .main-content {
+      margin-left: 0;
+      margin-top: 70px;
+    }
+  }
+</style>

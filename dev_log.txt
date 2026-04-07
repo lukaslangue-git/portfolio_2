@@ -1,0 +1,19 @@
+[2m14:48:35[22m [34m[types][39m Generated [2m5ms[22m
+[2m14:48:35[22m [34m[content][39m Syncing content
+[2m14:48:35[22m [34m[content][39m Astro config changed
+[2m14:48:35[22m [34m[content][39m Clearing content store
+[2m14:48:36[22m [34m[content][39m Synced content
+[2m14:48:36[22m [34m[vite][39m Port 4322 is in use, trying another one...
+[2m14:48:36[22m [34m[vite][39m Port 4323 is in use, trying another one...
+[2m14:48:36[22m [34m[vite][39m Port 4324 is in use, trying another one...
+[2m14:48:36[22m [34m[vite][39m Port 4325 is in use, trying another one...
+[2m14:48:36[22m [34m[vite][39m Port 4326 is in use, trying another one...
+[2m14:48:36[22m [34m[vite][39m Port 4327 is in use, trying another one...
+
+[42m[1m astro [22m[49m [32mv5.18.1[39m [2mready in[22m 2471 [2mms[22m
+
+[2m┃[22m Local    [36mhttp://localhost:4328/[39m
+[2m┃[22m Network  [2muse --host to expose[22m
+
+[2m14:48:36[22m [32mwatching for file changes...[39m
+[2m14:48:50[22m [34m[200][39m / [2m686ms[22m

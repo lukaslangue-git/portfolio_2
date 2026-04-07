@@ -1,0 +1,579 @@
+---
+import type { profile as ProfileType } from '../../data/profile';
+import type { formations as FormationsType } from '../../data/formations';
+import type { experiences as ExperiencesType } from '../../data/experiences';
+import type { projects as ProjectsType } from '../../data/projects';
+
+interface Props {
+  profile: typeof ProfileType;
+  formations: typeof FormationsType;
+  experiences: typeof ExperiencesType;
+  projects: typeof ProjectsType;
+}
+
+const { profile, formations, experiences, projects } = Astro.props;
+
+const currentYear = new Date().getFullYear();
+const experienceYears = currentYear - 2021;
+const formationCount = formations.length;
+const projectCount = projects.length;
+const lastUpdate = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(new Date());
+---
+
+<section id="cv" class="cv-section">
+  <!-- Animated Background -->
+  <div class="animated-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="particles">
+      {Array.from({ length: 20 }, (_, i) => (
+        <div class="particle" style={`--i: ${i + 1}`}></div>
+      ))}
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header" id="cv-header">
+      <div class="header-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span>Mon CV</span>
+      </div>
+      <h2 class="section-title">Curriculum Vitae</h2>
+      <p class="section-description">Téléchargez mon CV complet</p>
+    </div>
+
+    <!-- CV Content -->
+    <div class="cv-content" id="cv-content">
+      <!-- CV Preview Card -->
+      <div class="cv-preview-card">
+        <div class="cv-preview-header">
+          <div class="cv-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="cv-info">
+            <h3>Curriculum Vitae</h3>
+            <p>Version mise à jour - {currentYear}</p>
+          </div>
+        </div>
+
+        <div class="cv-preview-body">
+          <!-- CV Thumbnail -->
+          <div class="cv-thumbnail">
+            <iframe
+              src={profile.cv}
+              class="cv-preview-iframe"
+              title="Aperçu du CV"
+            ></iframe>
+          </div>
+
+          <!-- CV Stats -->
+          <div class="cv-stats">
+            <div class="stat-item">
+              <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value">{experienceYears}+</div>
+                <div class="stat-label">Années d'expérience</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value">{formationCount}</div>
+                <div class="stat-label">Formations</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div class="stat-info">
+                <div class="stat-value">{projectCount}+</div>
+                <div class="stat-label">Projets réalisés</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Actions -->
+        <div class="cv-actions">
+          <a href={profile.cv} download class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Télécharger le CV</span>
+          </a>
+          <a href={profile.cv} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Visualiser</span>
+          </a>
+        </div>
+
+        <!-- CV Formats -->
+        <div class="cv-formats">
+          <div class="format-item">
+            <div class="format-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <span>PDF • 2.5 MB</span>
+          </div>
+          <div class="format-item">
+            <div class="format-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <span>Mise à jour : {lastUpdate}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="cv-additional-info">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <h4>Compétences Techniques</h4>
+          <p>Retrouvez l'ensemble de mes compétences techniques, langages de programmation et frameworks maîtrisés</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h4>Projets Marquants</h4>
+          <p>Découvrez mes réalisations les plus significatives et leur impact</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h4>Certifications</h4>
+          <p>Mes certifications et formations continues attestant de mon expertise</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cv-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 8rem 0;
+  background: linear-gradient(180deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);
+  overflow: hidden;
+}
+
+.animated-background {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  animation: float 28s infinite ease-in-out;
+}
+
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--c-blue) 0%, transparent 70%);
+  top: -200px; right: -100px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--c-violet) 0%, transparent 70%);
+  bottom: -150px; left: -100px;
+  animation-delay: -10s;
+}
+
+.orb-3 {
+  width: 550px; height: 550px;
+  background: radial-gradient(circle, var(--c-violet-deep) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -20s;
+}
+
+.particles {
+  position: absolute;
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: rgba(30, 168, 231, 0.5);
+  border-radius: 50%;
+  animation: particleFloat 20s infinite linear;
+  animation-delay: calc(var(--i) * -1.5s);
+  left: calc(var(--i) * 5%);
+}
+
+.particle:nth-child(3n) { background: rgba(162, 89, 255, 0.5); }
+.particle:nth-child(3n+1) { background: rgba(61, 206, 255, 0.5); }
+
+.container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  z-index: 1;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 6rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.section-header.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--c-blue-subtle);
+  border: 1px solid rgba(30, 168, 231, 0.3);
+  border-radius: 50px;
+  color: var(--c-blue);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.section-title {
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--c-blue) 0%, var(--c-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-description {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cv-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cv-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cv-preview-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 3rem;
+  transition: all 0.3s ease;
+}
+
+.cv-preview-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--c-blue-border);
+  box-shadow: 0 20px 60px var(--c-blue-subtle);
+}
+
+.cv-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cv-icon {
+  width: 70px; height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-blue-subtle);
+  border-radius: 16px;
+  color: var(--c-blue);
+}
+
+.cv-info h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.cv-info p {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cv-thumbnail {
+  width: 100%;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px dashed rgba(30, 168, 231, 0.2);
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.cv-preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+}
+
+.cv-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  background: var(--c-blue-subtle);
+  transform: translateY(-3px);
+}
+
+.stat-icon {
+  width: 48px; height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-blue-subtle);
+  border-radius: 12px;
+  color: var(--c-blue);
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cv-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem 2rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before { left: 100%; }
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(30, 168, 231, 0.3);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--c-blue-border);
+  transform: translateY(-2px);
+}
+
+.cv-formats {
+  display: flex;
+  gap: 1rem;
+}
+
+.format-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.format-icon {
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-blue-subtle);
+  border-radius: 8px;
+  color: var(--c-blue);
+}
+
+.cv-additional-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.info-card {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateX(5px);
+  border-color: var(--c-blue-border);
+  background: rgba(30, 168, 231, 0.05);
+}
+
+.info-icon {
+  width: 60px; height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-blue-subtle);
+  border-radius: 14px;
+  color: var(--c-blue);
+  margin-bottom: 1.5rem;
+}
+
+.info-card h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.info-card p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .cv-content { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .cv-section { padding: 6rem 0; }
+  .section-title { font-size: 3rem; }
+  .cv-preview-card { padding: 2rem; }
+  .cv-stats { grid-template-columns: 1fr; }
+  .cv-actions { flex-direction: column; flex-wrap: wrap; }
+  .cv-thumbnail { height: 300px; }
+}
+
+@media (max-width: 576px) {
+  .section-title { font-size: 2.5rem; }
+  .section-description { font-size: 1rem; }
+  .cv-preview-card { padding: 1.5rem; }
+  .cv-preview-header { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .cv-section { padding: 4rem 0; }
+  .section-title { font-size: 2rem; }
+  .cv-stats { grid-template-columns: 1fr 1fr; }
+  .cv-thumbnail { height: 200px; }
+  .cv-actions { gap: 0.75rem; }
+  .container { padding: 0 1rem; }
+}
+
+@media (max-width: 360px) {
+  .section-title { font-size: 1.8rem; }
+  .cv-stats { grid-template-columns: 1fr; }
+  .cv-preview-card { padding: 1rem; }
+}
+</style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  const header = document.getElementById('cv-header');
+  const content = document.getElementById('cv-content');
+  if (header) observer.observe(header);
+  if (content) observer.observe(content);
+</script>

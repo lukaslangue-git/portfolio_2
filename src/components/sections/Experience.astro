@@ -1,0 +1,499 @@
+---
+import type { Experience } from '../../data/experiences';
+interface Props {
+  experiences: Experience[];
+}
+const { experiences } = Astro.props;
+
+function formatPeriod(dateDebut: string, dateFin: string | null, enCours: boolean): string {
+  if (!dateDebut) return '';
+  const opts: Intl.DateTimeFormatOptions = { month: 'short', year: 'numeric' };
+  const start = new Intl.DateTimeFormat('fr-FR', opts).format(new Date(dateDebut));
+  if (enCours) return `${start} — Présent`;
+  if (dateFin) {
+    const end = new Intl.DateTimeFormat('fr-FR', opts).format(new Date(dateFin));
+    return `${start} — ${end}`;
+  }
+  return start;
+}
+
+function formatDuration(dateDebut: string, dateFin: string | null, enCours: boolean): string {
+  if (!dateDebut) return '';
+  const debut = new Date(dateDebut);
+  const fin = dateFin ? new Date(dateFin) : new Date();
+  const months = (fin.getFullYear() - debut.getFullYear()) * 12 + (fin.getMonth() - debut.getMonth());
+  if (months < 1) return "< 1 mois";
+  if (months < 12) return `${months} mois`;
+  const y = Math.floor(months / 12), m = months % 12;
+  return `${y} an${y > 1 ? 's' : ''}${m > 0 ? ` ${m} mois` : ''}`;
+}
+---
+
+<section id="experience" class="timeline-section exp-section">
+  <div class="timeline-container">
+    <div class="section-header" id="experience-header">
+      <h2 class="section-title">Expérience</h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">Mon parcours professionnel</p>
+    </div>
+
+    <div class="zigzag-timeline" id="experience-timeline">
+      {experiences.map((item, index) => (
+        <div
+          class={`zt-item ${index % 2 === 0 ? 'zt-left' : 'zt-right'}`}
+          style={`--delay: ${index * 0.15}s`}
+          id={`exp-item-${item.id}`}
+        >
+          <!-- Card -->
+          <div class="zt-card">
+            <div class={`zt-badge ${item.en_cours ? 'badge-current' : 'badge-done'}`}>
+              {item.en_cours ? '● En cours' : '✓ Terminé'}
+            </div>
+            <h3 class="zt-title">{item.poste}</h3>
+            <div class="zt-meta">
+              <span class="zt-meta-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                {item.entreprise}
+              </span>
+              {item.lieu && (
+                <span class="zt-meta-item">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  {item.lieu}
+                </span>
+              )}
+              <span class="zt-meta-item zt-period">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                {formatPeriod(item.date_debut, item.date_fin, item.en_cours)}
+              </span>
+              <span class="zt-duration">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                {formatDuration(item.date_debut, item.date_fin, item.en_cours)}
+              </span>
+            </div>
+
+            <button class="zt-expand-btn" data-id={item.id} data-section="exp">
+              <span>En savoir plus</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            <div class="zt-collapsible" id={`exp-desc-${item.id}`}>
+              {item.description && <p class="zt-description">{item.description}</p>}
+              {item.technologies.length > 0 && (
+                <div class="zt-tags">
+                  {item.technologies.map(t => <span class="zt-tag">{t}</span>)}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <!-- Center dot & connector -->
+          <div class="zt-center">
+            <div class="zt-connector-line"></div>
+            <div class="zt-dot">
+              <div class="zt-dot-inner"></div>
+            </div>
+          </div>
+
+          <!-- Spacer -->
+          <div class="zt-spacer"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.timeline-section {
+  min-height: 100vh;
+  padding: 6rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-section {
+  background: linear-gradient(135deg, var(--c-bg) 0%, #0a0e13 50%, var(--c-bg-2) 100%);
+}
+
+.timeline-container {
+  max-width: 900px;
+  width: 100%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+.section-header.visible { opacity: 1; transform: translateY(0); }
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-divider {
+  width: 80px;
+  height: 4px;
+  margin: 0 auto 1rem;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--c-text-muted);
+}
+
+/* ── Zigzag container ── */
+.zigzag-timeline {
+  position: relative;
+  padding: 1rem 0;
+}
+
+.zigzag-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    var(--c-violet) 10%,
+    var(--c-blue) 90%,
+    transparent 100%
+  );
+  opacity: 0.35;
+  z-index: 0;
+}
+
+/* ── Each item ── */
+.zt-item {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transition: opacity 0.6s ease var(--delay), transform 0.6s ease var(--delay);
+}
+
+.zt-item.zt-left  { transform: translateX(-40px); }
+.zt-item.zt-right { transform: translateX(40px); }
+.zt-item.visible  { opacity: 1; transform: translateX(0); }
+
+.zt-item.zt-left .zt-card    { grid-column: 1; grid-row: 1; }
+.zt-item.zt-left .zt-center  { grid-column: 2; grid-row: 1; }
+.zt-item.zt-left .zt-spacer  { grid-column: 3; grid-row: 1; }
+
+.zt-item.zt-right .zt-spacer { grid-column: 1; grid-row: 1; }
+.zt-item.zt-right .zt-center { grid-column: 2; grid-row: 1; }
+.zt-item.zt-right .zt-card   { grid-column: 3; grid-row: 1; }
+
+/* ── Card ── */
+.zt-card {
+  padding: 1.4rem 1.6rem;
+  border-radius: 14px;
+  background: var(--c-bg-2);
+  border: 1px solid var(--c-border);
+  min-height: 160px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.zt-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--c-violet-border);
+  box-shadow: 0 12px 30px rgba(162,89,255,0.15);
+}
+.zt-item.zt-left .zt-card:hover {
+  border-color: var(--c-blue-border);
+  box-shadow: 0 12px 30px rgba(30,168,231,0.15);
+}
+
+/* Badge */
+.zt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  align-self: flex-start;
+}
+.badge-current {
+  background: var(--c-blue-subtle);
+  color: var(--c-blue-light);
+  border: 1px solid rgba(61,206,255,0.25);
+}
+.badge-done {
+  background: var(--c-violet-subtle);
+  color: var(--c-violet-light);
+  border: 1px solid var(--c-violet-border);
+}
+
+/* Title */
+.zt-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--c-text);
+  line-height: 1.3;
+}
+
+/* Meta */
+.zt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.zt-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--c-text-muted);
+}
+.zt-meta-item svg { color: var(--c-violet); flex-shrink: 0; }
+.zt-item.zt-left .zt-meta-item svg { color: var(--c-blue); }
+
+.zt-period { color: var(--c-text-subtle); }
+
+.zt-duration {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--c-violet);
+  margin-top: 0.1rem;
+}
+.zt-item.zt-left .zt-duration { color: var(--c-blue); }
+.zt-duration svg { flex-shrink: 0; }
+
+/* Expand */
+.zt-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.2s ease;
+  background: var(--c-violet-subtle);
+  color: var(--c-violet-light);
+  border: 1px solid var(--c-violet-border);
+}
+.zt-item.zt-left .zt-expand-btn {
+  background: var(--c-blue-subtle);
+  color: var(--c-blue-light);
+  border-color: var(--c-blue-border);
+}
+.zt-expand-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+.zt-expand-btn svg { transition: transform 0.3s ease; }
+.zt-expand-btn.expanded svg { transform: rotate(180deg); }
+
+/* Collapsible */
+.zt-collapsible {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+.zt-collapsible.expanded { max-height: 400px; opacity: 1; }
+
+.zt-description {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--c-text-muted);
+  margin-top: 0.75rem;
+}
+
+.zt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.zt-tag {
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--c-violet-subtle);
+  color: var(--c-violet-light);
+  border: 1px solid var(--c-violet-border);
+}
+.zt-item.zt-left .zt-tag {
+  background: var(--c-blue-subtle);
+  color: var(--c-blue-light);
+  border-color: var(--c-blue-border);
+}
+
+/* ── Center dot ── */
+.zt-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 100%;
+  min-height: 100px;
+}
+
+.zt-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c-bg-2);
+  border: 2px solid var(--c-violet-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 0 16px rgba(162,89,255,0.4);
+  flex-shrink: 0;
+}
+.zt-item.zt-left .zt-dot {
+  border-color: var(--c-blue-light);
+  box-shadow: 0 0 16px rgba(61,206,255,0.4);
+}
+.zt-dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-violet-light);
+}
+.zt-item.zt-left .zt-dot-inner { background: var(--c-blue-light); }
+
+.zt-connector-line {
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  background: var(--c-violet-border);
+  width: 100%;
+  transform: translateY(-50%);
+}
+.zt-item.zt-left .zt-connector-line { background: var(--c-blue-border); }
+
+/* ── Tablet (641px–1024px) ── */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .zt-card { padding: 1rem 1.2rem; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .timeline-section { padding: 4rem 0.75rem; overflow-x: hidden; }
+
+  /* ── Ligne : centre à 12px du bord gauche de la timeline ── */
+  .zigzag-timeline::before {
+    left: 11px;   /* bord gauche de la ligne de 2px → centre à 12px */
+    transform: none;
+    z-index: 1;
+  }
+
+  /* ── Item : block, padding pour dégager la zone dot+ligne ── */
+  .zt-item {
+    display: block;
+    position: relative;
+    padding-left: 40px;   /* 24px zone dot + 16px air */
+    margin-bottom: 1.5rem;
+  }
+
+  /* Reset colonnes grid (inutiles en display:block) */
+  .zt-item.zt-left .zt-card,
+  .zt-item.zt-right .zt-card,
+  .zt-item.zt-left .zt-center,
+  .zt-item.zt-right .zt-center,
+  .zt-item.zt-left .zt-spacer,
+  .zt-item.zt-right .zt-spacer {
+    grid-column: unset;
+    grid-row: unset;
+  }
+
+  /* ── Dot : absolu, zone 24px, centre à 12px → aligne sur la ligne ── */
+  .zt-center {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 24px;       /* centre = 12px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .zt-spacer { display: none; }
+  .zt-connector-line { display: none; }
+
+  .zt-item.zt-left,
+  .zt-item.zt-right { transform: translateX(-20px); }
+
+  /* Surcharge : annuler le translate quand l'item devient visible */
+  .zt-item.zt-left.visible,
+  .zt-item.zt-right.visible { transform: translateX(0); }
+
+  .zt-dot       { width: 16px; height: 16px; }
+  .zt-dot-inner { width: 6px;  height: 6px; }
+
+  .section-title { font-size: 2rem; }
+
+  .zt-card {
+    padding: 0.9rem 1rem;
+    margin-right: 8px;
+    min-height: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+    position: static;
+    z-index: auto;
+  }
+
+  .zt-title     { font-size: 0.92rem; }
+  .zt-meta-item { font-size: 0.78rem; }
+  .zt-duration  { font-size: 0.75rem; }
+}
+
+@media (max-width: 360px) {
+  .section-title { font-size: 1.8rem; }
+  .timeline-section { padding: 3rem 0.5rem; }
+  .zt-card { padding: 0.75rem 0.85rem; }
+}
+</style>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  const header = document.getElementById('experience-header');
+  if (header) observer.observe(header);
+
+  document.querySelectorAll('#experience .zt-item').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('#experience .zt-expand-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = (btn as HTMLElement).dataset.id;
+      const content = document.getElementById(`exp-desc-${id}`);
+      const expanded = btn.classList.toggle('expanded');
+      const span = btn.querySelector('span');
+      if (span) span.textContent = expanded ? 'Voir moins' : 'En savoir plus';
+      content?.classList.toggle('expanded');
+    });
+  });
+</script>

@@ -46,21 +46,6 @@
   --glow-violet: 0 0 20px rgba(162, 89, 255, 0.4);
   --glow-blue-strong: 0 0 40px rgba(61, 206, 255, 0.5);
 
-  /* === Legacy aliases (keep for backward compat with existing components) === */
-  --bg-dark: var(--c-bg);
-  --bg-secondary-dark: var(--c-bg-2);
-  --blue-main: var(--c-blue);
-  --blue-light: var(--c-blue-light);
-  --blue-deep: var(--c-blue-deep);
-  --accent-purple: var(--c-violet);
-  --accent-green: var(--c-blue-light);
-  --text-dark: var(--c-text);
-  --text-secondary-dark: var(--c-text-muted);
-  --bg: var(--c-bg);
-  --bg-secondary: var(--c-bg-2);
-  --text: var(--c-text);
-  --text-secondary: var(--c-text-muted);
-
   /* === Book component aliases === */
   --color-primary: var(--c-blue);
   --color-primary-dark: var(--c-blue-deep);
@@ -71,6 +56,7 @@
   --color-text-light: var(--c-text);
   --color-text-muted: var(--c-text-muted);
   --color-danger: #EF4444;
+
 }
 
 * {
@@ -85,8 +71,8 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: var(--c-bg);
+  color: var(--c-text);
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -101,7 +87,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-dark);
+  background: var(--c-bg);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -115,7 +101,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Text gradient utility */
 .text-gradient {
-  background: linear-gradient(to right, var(--blue-main), var(--blue-light), var(--accent-purple));
+  background: linear-gradient(to right, var(--c-blue), var(--c-blue-light), var(--c-violet));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

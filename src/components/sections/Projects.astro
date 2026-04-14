@@ -336,20 +336,20 @@ const yearsExp = new Date().getFullYear() - 2021;
 
 .orb-1 {
   width: 600px; height: 600px;
-  background: radial-gradient(circle, var(--blue-main) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--c-blue) 0%, transparent 70%);
   top: -10%; left: -10%;
 }
 
 .orb-2 {
   width: 500px; height: 500px;
-  background: radial-gradient(circle, var(--blue-light) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--c-blue-light) 0%, transparent 70%);
   bottom: -15%; right: -10%;
   animation-delay: 8s;
 }
 
 .orb-3 {
   width: 400px; height: 400px;
-  background: radial-gradient(circle, var(--blue-main) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--c-blue) 0%, transparent 70%);
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   animation-delay: 16s;
@@ -360,7 +360,7 @@ const yearsExp = new Date().getFullYear() - 2021;
 .particle {
   position: absolute;
   width: 3px; height: 3px;
-  background: var(--blue-light);
+  background: var(--c-blue-light);
   border-radius: 50%;
   opacity: 0.3;
   animation: particleFloat 15s infinite ease-in-out;
@@ -399,7 +399,7 @@ const yearsExp = new Date().getFullYear() - 2021;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--blue-light);
+  color: var(--c-blue-light);
   margin-bottom: 2rem;
   backdrop-filter: blur(10px);
 }
@@ -416,7 +416,7 @@ const yearsExp = new Date().getFullYear() - 2021;
 
 .title-line {
   display: block;
-  background: linear-gradient(135deg, #fff 0%, var(--blue-light) 50%, var(--blue-main) 100%);
+  background: linear-gradient(135deg, #fff 0%, var(--c-blue-light) 50%, var(--c-blue) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -469,7 +469,7 @@ const yearsExp = new Date().getFullYear() - 2021;
 
 .story-icon {
   width: 50px; height: 50px;
-  background: linear-gradient(135deg, var(--blue-main), var(--blue-light));
+  background: linear-gradient(135deg, var(--c-blue), var(--c-blue-light));
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -491,7 +491,7 @@ const yearsExp = new Date().getFullYear() - 2021;
 
 .timeline-dot {
   width: 12px; height: 12px;
-  background: var(--blue-main);
+  background: var(--c-blue);
   border-radius: 50%;
   margin-top: 0.5rem;
   box-shadow: 0 0 0 4px var(--c-blue-subtle);
@@ -503,7 +503,7 @@ const yearsExp = new Date().getFullYear() - 2021;
   display: inline-block;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--blue-light);
+  color: var(--c-blue-light);
   margin-bottom: 0.5rem;
   padding: 0.25rem 0.75rem;
   background: var(--c-blue-subtle);
@@ -533,7 +533,7 @@ const yearsExp = new Date().getFullYear() - 2021;
   text-align: center;
 }
 
-.stat-value { font-size: 2.5rem; font-weight: 800; color: var(--blue-light); margin-bottom: 0.5rem; }
+.stat-value { font-size: 2.5rem; font-weight: 800; color: var(--c-blue-light); margin-bottom: 0.5rem; }
 .stat-label { font-size: 0.875rem; color: rgba(255, 255, 255, 0.6); font-weight: 500; }
 
 
@@ -559,7 +559,7 @@ const yearsExp = new Date().getFullYear() - 2021;
   position: absolute;
   width: 50%;
   height: 100%;
-  background: linear-gradient(135deg, var(--blue-deep) 0%, #0a1628 50%, var(--bg-dark) 100%);
+  background: linear-gradient(135deg, var(--blue-deep) 0%, #0a1628 50%, var(--c-bg) 100%);
   box-shadow: 0 0.6rem 1rem rgba(0, 0, 0, 0.4);
 }
 
@@ -651,7 +651,7 @@ const yearsExp = new Date().getFullYear() - 2021;
   background: rgba(61, 206, 255, 0.2);
   border: 1px solid rgba(61, 206, 255, 0.4);
   border-radius: 8px;
-  color: var(--blue-light);
+  color: var(--c-blue-light);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -862,7 +862,7 @@ const yearsExp = new Date().getFullYear() - 2021;
 
 .mobile-project-item.active,
 .mobile-project-item:hover {
-  border-color: var(--blue-light);
+  border-color: var(--c-blue-light);
   background: rgba(61, 206, 255, 0.1);
   color: white;
 }
@@ -877,12 +877,12 @@ const yearsExp = new Date().getFullYear() - 2021;
   justify-content: center;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--blue-light);
+  color: var(--c-blue-light);
   flex-shrink: 0;
 }
 
 .project-name { flex: 1; }
-.project-arrow { color: var(--blue-light); }
+.project-arrow { color: var(--c-blue-light); }
 
 .mobile-project-card {
   display: none;
@@ -894,13 +894,13 @@ const yearsExp = new Date().getFullYear() - 2021;
 }
 
 .mobile-project-card.active { display: block; }
-.mobile-project-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--blue-light); }
+.mobile-project-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--c-blue-light); }
 .mobile-project-card p { color: rgba(255, 255, 255, 0.7); line-height: 1.6; margin-bottom: 1rem; }
 
 .mobile-date { color: rgba(255, 255, 255, 0.4); font-style: italic; font-size: 0.9rem; margin-bottom: 1rem; }
 
 .mobile-techs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-.mobile-techs .tech-badge { background: rgba(61, 206, 255, 0.1); color: var(--blue-light); border-color: rgba(61, 206, 255, 0.2); }
+.mobile-techs .tech-badge { background: rgba(61, 206, 255, 0.1); color: var(--c-blue-light); border-color: rgba(61, 206, 255, 0.2); }
 
 .mobile-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 

@@ -132,7 +132,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
   align-items: center;
   justify-content: center;
   position: relative;
-  background: linear-gradient(135deg, var(--bg-dark) 0%, #0a0e13 50%, var(--bg-secondary-dark) 100%);
+  background: linear-gradient(135deg, var(--c-bg) 0%, #0a0e13 50%, var(--c-bg-2) 100%);
 }
 
 .about-container {
@@ -157,7 +157,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 1rem;
-  background: linear-gradient(to right, var(--blue-main), var(--blue-light), var(--accent-purple));
+  background: linear-gradient(to right, var(--c-blue), var(--c-blue-light), var(--c-violet));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -167,7 +167,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
   width: 80px;
   height: 4px;
   margin: 0 auto;
-  background: linear-gradient(to right, var(--blue-main), var(--accent-purple));
+  background: linear-gradient(to right, var(--c-blue), var(--c-violet));
   border-radius: 2px;
 }
 
@@ -197,7 +197,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
   border-radius: 20px;
   overflow: hidden;
   position: relative;
-  border: 4px solid var(--blue-light);
+  border: 4px solid var(--c-blue-light);
   box-shadow: 0 20px 60px rgba(61, 206, 255, 0.3), 0 0 80px rgba(162, 89, 255, 0.2);
 }
 
@@ -213,7 +213,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
   align-items: center;
   justify-content: center;
   background-color: rgba(30, 168, 231, 0.1);
-  color: var(--blue-light);
+  color: var(--c-blue-light);
 }
 
 .quick-info-cards {
@@ -241,7 +241,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
 
 .info-icon {
   flex-shrink: 0;
-  color: var(--blue-light);
+  color: var(--c-blue-light);
 }
 
 .info-content {
@@ -266,7 +266,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text-dark);
+  color: var(--c-text);
 }
 
 .info-link {
@@ -274,7 +274,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
   transition: color 0.2s ease;
 }
 
-.info-link:hover { color: var(--blue-light); }
+.info-link:hover { color: var(--c-blue-light); }
 
 .about-right {
   display: flex;
@@ -291,7 +291,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
 .about-text p {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: var(--text-secondary-dark);
+  color: var(--c-text-muted);
 }
 
 .greeting {
@@ -301,7 +301,7 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
 
 .highlight {
   font-weight: 700;
-  background: linear-gradient(to right, var(--blue-main), var(--accent-purple));
+  background: linear-gradient(to right, var(--c-blue), var(--c-violet));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -319,21 +319,21 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
 
 .goal-icon {
   flex-shrink: 0;
-  color: var(--accent-purple);
+  color: var(--c-violet);
 }
 
 .goal-text {
   margin: 0;
   font-size: 1.05rem;
   line-height: 1.7;
-  color: var(--text-secondary-dark);
+  color: var(--c-text-muted);
 }
 
 .strengths-title {
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
-  color: var(--text-dark);
+  color: var(--c-text);
 }
 
 .strengths-grid {
@@ -352,14 +352,14 @@ const languagesStr = profile.languages.map(l => `${l.name} (${l.level})`).join('
   transition: all 0.3s ease;
   background: rgba(30, 168, 231, 0.05);
   border: 1px solid rgba(61, 206, 255, 0.1);
-  color: var(--text-secondary-dark);
+  color: var(--c-text-muted);
 }
 
 .strength-item:hover {
   transform: translateY(-3px);
   background: rgba(30, 168, 231, 0.1);
   border-color: rgba(61, 206, 255, 0.3);
-  color: var(--blue-light);
+  color: var(--c-blue-light);
 }
 
 @media (max-width: 968px) {

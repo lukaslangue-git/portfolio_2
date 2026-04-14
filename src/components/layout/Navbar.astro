@@ -7,7 +7,11 @@ const { profile } = Astro.props;
 ---
 
 <!-- Hamburger Button (Mobile only) -->
-<button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu">
+<button
+  id="hamburger-btn"
+  aria-label="Toggle menu"
+  class="hamburger-btn hidden fixed top-4 left-4 z-[1002] w-[50px] h-[50px] rounded-[10px] items-center justify-center bg-[var(--c-bg-2)] text-[var(--c-blue-light)] shadow-lg border border-[var(--c-blue-border)] transition-transform hover:scale-105"
+>
   <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <line x1="3" y1="12" x2="21" y2="12"></line>
     <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -20,22 +24,33 @@ const { profile } = Astro.props;
 </button>
 
 <!-- Mobile Overlay -->
-<div class="mobile-overlay" id="mobile-overlay"></div>
+<div id="mobile-overlay" class="hidden fixed inset-0 bg-black/50 z-[999]"></div>
 
-<nav class="navbar" id="navbar">
+<nav
+  id="navbar"
+  class="fixed left-0 top-0 w-[240px] h-screen py-6 px-4 flex flex-col gap-3 z-[1000] bg-[var(--c-bg-2)] border-r border-[var(--c-blue-border)] overflow-y-auto overflow-x-hidden transition-colors duration-300"
+>
   <!-- Logo -->
-  <div class="navbar-logo">
-    <h2 class="logo-text">Portfolio</h2>
-    <p class="logo-name">{profile.name}</p>
+  <div class="text-center mb-2 shrink-0">
+    <h2 class="text-[1.4rem] font-bold bg-gradient-to-r from-[var(--c-blue)] via-[var(--c-blue-light)] to-[var(--c-violet)] bg-clip-text text-transparent">
+      Portfolio
+    </h2>
+    <p class="text-[1.4rem] font-bold bg-gradient-to-r from-[var(--c-blue)] via-[var(--c-blue-light)] to-[var(--c-violet)] bg-clip-text text-transparent mt-0.5">
+      {profile.name}
+    </p>
   </div>
 
   <!-- Profile Photo -->
-  <div class="navbar-profile">
-    <div class="profile-photo-wrapper">
+  <div class="flex justify-center mb-3 shrink-0">
+    <div class="w-20 h-20 relative">
       {profile.photo ? (
-        <img src={profile.photo} alt={profile.name} class="profile-photo" />
+        <img
+          src={profile.photo}
+          alt={profile.name}
+          class="w-full h-full rounded-full object-cover border-[3px] border-[var(--c-blue-light)] shadow-[0_0_30px_rgba(61,206,255,0.5),0_0_60px_rgba(162,89,255,0.3)]"
+        />
       ) : (
-        <div class="profile-photo-placeholder">
+        <div class="w-full h-full rounded-full flex items-center justify-center bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border-[3px] border-[var(--c-blue-light)]">
           <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
@@ -46,231 +61,90 @@ const { profile } = Astro.props;
   </div>
 
   <!-- Navigation Links -->
-  <ul class="nav-links">
+  <ul class="list-none p-0 m-0 flex-1 min-h-0 overflow-y-auto space-y-1">
     <li>
-      <a href="#hero" class="nav-link" data-section="hero">
+      <a href="#hero" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="hero">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span class="nav-text">Accueil</span>
+        <span class="text-[0.95rem] font-medium">Accueil</span>
       </a>
     </li>
     <li>
-      <a href="#about" class="nav-link" data-section="about">
+      <a href="#about" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="about">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span class="nav-text">À propos</span>
+        <span class="text-[0.95rem] font-medium">À propos</span>
       </a>
     </li>
     <li>
-      <a href="#education" class="nav-link" data-section="education">
+      <a href="#education" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="education">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        <span class="nav-text">Formation</span>
+        <span class="text-[0.95rem] font-medium">Formation</span>
       </a>
     </li>
     <li>
-      <a href="#experience" class="nav-link" data-section="experience">
+      <a href="#experience" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="experience">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-        <span class="nav-text">Expérience</span>
+        <span class="text-[0.95rem] font-medium">Expérience</span>
       </a>
     </li>
     <li>
-      <a href="#portfolio" class="nav-link" data-section="portfolio">
+      <a href="#portfolio" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="portfolio">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        <span class="nav-text">Projets</span>
+        <span class="text-[0.95rem] font-medium">Projets</span>
       </a>
     </li>
     <li>
-      <a href="#contact" class="nav-link" data-section="contact">
+      <a href="#contact" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="contact">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <span class="nav-text">Contact</span>
+        <span class="text-[0.95rem] font-medium">Contact</span>
       </a>
     </li>
     <li>
-      <a href="#cv" class="nav-link" data-section="cv">
+      <a href="#cv" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="cv">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        <span class="nav-text">CV</span>
+        <span class="text-[0.95rem] font-medium">CV</span>
       </a>
     </li>
   </ul>
 
   <!-- Social Links -->
-  <div class="social-links">
+  <div class="flex justify-center gap-[0.65rem] py-3 mt-auto shrink-0">
     {profile.github && (
-      <a href={profile.github} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+      <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+        class="w-[38px] h-[38px] rounded-[9px] flex items-center justify-center no-underline transition-all duration-300 bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border border-[rgba(61,206,255,0.2)] hover:bg-[rgba(30,168,231,0.2)] hover:shadow-[0_0_15px_rgba(61,206,255,0.4)] hover:-translate-y-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
       </a>
     )}
     {profile.linkedin && (
-      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+        class="w-[38px] h-[38px] rounded-[9px] flex items-center justify-center no-underline transition-all duration-300 bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border border-[rgba(61,206,255,0.2)] hover:bg-[rgba(30,168,231,0.2)] hover:shadow-[0_0_15px_rgba(61,206,255,0.4)] hover:-translate-y-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
       </a>
     )}
     {profile.email && (
-      <a href={`mailto:${profile.email}`} class="social-link" aria-label="Email">
+      <a href={`mailto:${profile.email}`} aria-label="Email"
+        class="w-[38px] h-[38px] rounded-[9px] flex items-center justify-center no-underline transition-all duration-300 bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border border-[rgba(61,206,255,0.2)] hover:bg-[rgba(30,168,231,0.2)] hover:shadow-[0_0_15px_rgba(61,206,255,0.4)] hover:-translate-y-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       </a>
     )}
     {profile.cv && (
-      <a href={profile.cv} download class="social-link" aria-label="Télécharger CV">
+      <a href={profile.cv} download aria-label="Télécharger CV"
+        class="w-[38px] h-[38px] rounded-[9px] flex items-center justify-center no-underline transition-all duration-300 bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border border-[rgba(61,206,255,0.2)] hover:bg-[rgba(30,168,231,0.2)] hover:shadow-[0_0_15px_rgba(61,206,255,0.4)] hover:-translate-y-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
       </a>
     )}
   </div>
-
 </nav>
 
 <style>
-.hamburger-btn {
-  display: none;
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
-  z-index: 1002;
-  width: 50px;
-  height: 50px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  background-color: var(--c-bg-2);
-  color: var(--c-blue-light);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.hamburger-btn:hover {
-  transform: scale(1.05);
-}
-
-.mobile-overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 999;
-}
-
-.mobile-overlay.active {
-  display: block;
-}
-
-.navbar {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 240px;
-  height: 100vh;
-  padding: 1.5rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  z-index: 1000;
-  transition: background-color 0.3s ease;
-  overflow-y: auto;
-  overflow-x: hidden;
-  background-color: var(--c-bg-2);
-  border-right: 1px solid rgba(61, 206, 255, 0.1);
-}
-
-.navbar::-webkit-scrollbar { width: 6px; }
-.navbar::-webkit-scrollbar-track { background: transparent; }
-.navbar::-webkit-scrollbar-thumb { background: rgba(61, 206, 255, 0.2); border-radius: 3px; }
-.navbar::-webkit-scrollbar-thumb:hover { background: rgba(30, 168, 231, 0.4); }
-
-.navbar-logo {
-  margin-bottom: 0.5rem;
-  flex-shrink: 0;
-  text-align: center;
-}
-
-.logo-text {
-  font-size: 1.4rem;
-  font-weight: 700;
-  background: linear-gradient(to right, var(--c-blue), var(--c-blue-light), var(--c-violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.logo-name {
-  font-size: 1.4rem;
-  font-weight: 700;
-  background: linear-gradient(to right, var(--c-blue), var(--c-blue-light), var(--c-violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-top: 0.1rem;
-}
-
-.navbar-profile {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.75rem;
-  flex-shrink: 0;
-}
-
-.profile-photo-wrapper {
-  width: 80px;
-  height: 80px;
-  position: relative;
-}
-
-.profile-photo,
-.profile-photo-placeholder {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  transition: all 0.3s ease;
-  border: 3px solid var(--c-blue-light);
-  box-shadow: 0 0 30px rgba(61, 206, 255, 0.5), 0 0 60px rgba(162, 89, 255, 0.3);
-}
-
-.profile-photo-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(30, 168, 231, 0.1);
-  color: var(--c-blue-light);
-}
-
-.nav-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-.nav-links li {
-  margin-bottom: 0.35rem;
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.875rem 1.125rem;
-  border-radius: 0.65rem;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  position: relative;
-  color: var(--c-text-muted);
-}
-
+/* Nav link states — requires :before pseudo-element and CSS var hover */
 .nav-link:hover {
   background-color: rgba(30, 168, 231, 0.1);
   color: var(--c-blue-light);
 }
-
 .nav-link.active {
   background-color: rgba(30, 168, 231, 0.15);
   color: var(--c-blue-light);
 }
-
 .nav-link.active::before {
   content: '';
   position: absolute;
@@ -283,104 +157,17 @@ const { profile } = Astro.props;
   border-radius: 0 2px 2px 0;
 }
 
-.nav-text {
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.social-links {
-  display: flex;
-  justify-content: center;
-  gap: 0.65rem;
-  padding: 0.75rem 0;
-  margin-top: auto;
-  flex-shrink: 0;
-}
-
-.social-link {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  background-color: rgba(30, 168, 231, 0.1);
-  color: var(--c-blue-light);
-  border: 1px solid rgba(61, 206, 255, 0.2);
-}
-
-.social-link:hover {
-  background-color: rgba(30, 168, 231, 0.2);
-  color: var(--c-blue-light);
-  box-shadow: 0 0 15px rgba(61, 206, 255, 0.4);
-  transform: translateY(-2px);
-}
-
+/* Mobile */
 @media (max-width: 768px) {
-  .hamburger-btn {
-    display: flex;
-    top: 1rem;
-    left: 1rem;
-    z-index: 1002;
-  }
-
-  .navbar {
+  .hamburger-btn { display: flex; }
+  #navbar {
     transform: translateX(-100%);
     transition: transform 0.3s ease, background-color 0.3s ease;
     width: min(240px, 85vw);
     padding: 1rem 0.75rem;
     gap: 0.4rem;
   }
-
-  .navbar.mobile-open {
-    transform: translateX(0);
-  }
-
-  .navbar-logo {
-    margin-bottom: 0.2rem;
-  }
-
-  .logo-text,
-  .logo-name {
-    font-size: 1.15rem;
-  }
-
-  .navbar-profile {
-    margin-bottom: 0.4rem;
-  }
-
-  .profile-photo-wrapper {
-    width: 60px;
-    height: 60px;
-  }
-
-  .nav-links {
-    min-height: 0;
-  }
-
-  .nav-links li {
-    margin-bottom: 0.15rem;
-  }
-
-  .nav-link {
-    padding: 0.6rem 0.875rem;
-  }
-
-  .nav-text {
-    font-size: 0.88rem;
-  }
-
-  .social-links {
-    padding: 0.5rem 0;
-    gap: 0.5rem;
-  }
-
-  .social-link {
-    width: 34px;
-    height: 34px;
-  }
+  #navbar.mobile-open { transform: translateX(0); }
 }
 </style>
 
@@ -393,43 +180,37 @@ const { profile } = Astro.props;
 
   function openMenu() {
     navbar?.classList.add('mobile-open');
-    overlay?.classList.add('active');
+    overlay?.classList.remove('hidden');
+    overlay?.classList.add('block');
     if (menuIcon) menuIcon.style.display = 'none';
     if (closeIcon) closeIcon.style.display = 'block';
   }
 
   function closeMenu() {
     navbar?.classList.remove('mobile-open');
-    overlay?.classList.remove('active');
+    overlay?.classList.add('hidden');
+    overlay?.classList.remove('block');
     if (menuIcon) menuIcon.style.display = 'block';
     if (closeIcon) closeIcon.style.display = 'none';
   }
 
   hamburgerBtn?.addEventListener('click', () => {
-    if (navbar?.classList.contains('mobile-open')) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
+    navbar?.classList.contains('mobile-open') ? closeMenu() : openMenu();
   });
-
   overlay?.addEventListener('click', closeMenu);
 
-  // Close menu when clicking nav links
   document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const href = (link as HTMLAnchorElement).getAttribute('href');
       if (href) {
-        const id = href.replace('#', '');
-        const el = document.getElementById(id);
+        const el = document.getElementById(href.replace('#', ''));
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       closeMenu();
     });
   });
 
-  // Active section tracking
   const sections = ['hero', 'about', 'education', 'experience', 'portfolio', 'contact', 'cv'];
 
   function updateActiveSection() {
@@ -450,5 +231,4 @@ const { profile } = Astro.props;
 
   window.addEventListener('scroll', updateActiveSection);
   updateActiveSection();
-
 </script>

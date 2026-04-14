@@ -3,15 +3,34 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  description?: string;
 }
-const { title = 'Lukas Langue — Portfolio' } = Astro.props;
+
+const {
+  title = 'Lukas Langue — Portfolio',
+  description = 'Portfolio de Lukas Langue, Développeur Full Stack — projets, expériences et contact.',
+} = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="fr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio de Lukas Langue, Développeur Full Stack" />
+  <meta name="description" content={description} />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts — preconnect first, then stylesheet (non render-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  />
+
   <title>{title}</title>
 </head>
 <body>

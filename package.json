@@ -8,6 +8,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.2",
     "@emailjs/browser": "^4.4.1",
     "astro": "^5.7.10",
     "lucide": "^0.552.0"

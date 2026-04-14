@@ -1,5 +1,6 @@
 ---
 import type { profile as ProfileType } from '../../data/profile';
+import SectionHeader from '../ui/SectionHeader.astro';
 interface Props {
   profile: typeof ProfileType;
 }
@@ -10,13 +11,10 @@ const lastName = lastNameParts.join(' ');
 const birthYear = 2004; // à adapter
 ---
 
-<section id="about" class="about-section">
-  <div class="about-container">
+<section id="about" class="min-h-screen flex items-center justify-center px-8 py-24 bg-gradient-to-br from-[var(--c-bg)] via-[#0a0e13] to-[var(--c-bg-2)]">
+  <div class="max-w-[960px] w-full mx-auto">
     <!-- Section Header -->
-    <div class="section-header" id="about-header">
-      <h2 class="section-title">À propos</h2>
-      <div class="section-divider"></div>
-    </div>
+    <SectionHeader title="À propos" />
 
     <!-- ID Card -->
     <div class="card-wrapper" id="about-card-wrapper">
@@ -148,46 +146,6 @@ const birthYear = 2004; // à adapter
 </section>
 
 <style>
-.about-section {
-  min-height: 100vh;
-  padding: 6rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--c-bg) 0%, #0a0e13 50%, var(--c-bg-2) 100%);
-}
-
-.about-container {
-  max-width: 960px;
-  width: 100%;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 3.5rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.6s ease;
-}
-.section-header.visible { opacity: 1; transform: translateY(0); }
-
-.section-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.section-divider {
-  width: 80px;
-  height: 4px;
-  margin: 0 auto;
-  background: var(--gradient-primary);
-  border-radius: 2px;
-}
-
 /* ── Card wrapper ── */
 .card-wrapper {
   width: 100%;
@@ -539,7 +497,6 @@ const birthYear = 2004; // à adapter
 }
 
 @media (max-width: 480px) {
-  .about-section { padding: 5rem 0.75rem; }
   .card-wrapper { width: calc(100% - 1.5rem); margin: 0 0.75rem; }
   .card-body { gap: 0.6rem; padding: 0.75rem 0.75rem 0.5rem; }
   .card-photo { width: 60px; height: 75px; }
@@ -553,7 +510,6 @@ const birthYear = 2004; // à adapter
 @media (max-width: 360px) {
   .flip-hint span { display: none; }
   .flip-hint { padding: 0.3rem 0.4rem; }
-  .section-title { font-size: 2rem; }
   .card-photo { width: 52px; height: 65px; }
   .card-photo-placeholder { width: 52px; height: 65px; }
 }
@@ -566,9 +522,7 @@ const birthYear = 2004; // à adapter
     });
   }, { threshold: 0.15 });
 
-  const header = document.getElementById('about-header');
   const wrapper = document.getElementById('about-card-wrapper');
-  if (header) observer.observe(header);
   if (wrapper) observer.observe(wrapper);
 
   const inner = document.getElementById('about-card-inner');

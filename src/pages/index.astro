@@ -8,7 +8,6 @@ import Formation from '../components/sections/Formation.astro';
 import Experience from '../components/sections/Experience.astro';
 import Projects from '../components/sections/Projects.astro';
 import Contact from '../components/sections/Contact.astro';
-import CV from '../components/sections/CV.astro';
 
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
@@ -26,12 +25,6 @@ import { formations } from '../data/formations';
     <Experience experiences={experiences} />
     <Projects projects={projects} />
     <Contact profile={profile} />
-    <CV
-      profile={profile}
-      formations={formations}
-      experiences={experiences}
-      projects={projects}
-    />
   </main>
 
   <Footer profile={profile} />
@@ -48,6 +41,10 @@ import { formations } from '../data/formations';
     overflow-x: hidden;
   }
 
+  footer#site-footer {
+    margin-left: 240px;
+  }
+
   body {
     overflow-x: hidden;
   }
@@ -56,6 +53,9 @@ import { formations } from '../data/formations';
     .main-content {
       margin-left: 0;
       margin-top: 70px;
+    }
+    footer#site-footer {
+      margin-left: 0;
     }
   }
 </style>

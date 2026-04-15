@@ -16,6 +16,12 @@ function formatDate(dateStr: string): string {
 }
 
 const yearsExp = new Date().getFullYear() - 2021;
+
+// Top technologies derived from projects
+const allTechs = sortedProjects.flatMap(p => p.technologies);
+const techCounts = new Map<string, number>();
+allTechs.forEach(t => techCounts.set(t, (techCounts.get(t) || 0) + 1));
+const topTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t])=>t);
 ---
 
 <section id="portfolio" class="portfolio-section relative min-h-screen overflow-hidden">
@@ -50,50 +56,67 @@ const yearsExp = new Date().getFullYear() - 2021;
 
     <!-- Book view (desktop) -->
     <div class="portfolio-content book-view" id="portfolio-content">
-      <!-- Story Panel -->
+      <!-- Dev Profile Panel -->
       <div class="story-panel">
-        <div class="story-card">
-          <div class="story-header">
-            <div class="story-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+        <div class="dev-profile-card">
+          <!-- Status bar -->
+          <div class="dev-status-bar">
+            <span class="dev-status-dot"></span>
+            <span class="dev-status-txt">Disponible pour alternance</span>
+          </div>
+
+          <!-- Identity -->
+          <div class="dev-identity">
+            <div class="dev-avatar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
               </svg>
             </div>
-            <h3>Mon Parcours</h3>
+            <div>
+              <h3 class="dev-title">Développeur Full Stack</h3>
+              <p class="dev-subtitle">Étudiant BUT Informatique · IUT d'Amiens</p>
+            </div>
           </div>
 
-          <div class="story-timeline">
-            <div class="timeline-item" style="animation-delay: 0.2s">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <p>Tout a commencé avec une simple curiosité pour le code et la création d'expériences numériques...</p>
+          <div class="dev-separator"></div>
+
+          <!-- Stats -->
+          <div class="dev-stats">
+            <div class="dev-stat">
+              <span class="dev-stat-val">{sortedProjects.length}</span>
+              <span class="dev-stat-lbl">Projets</span>
+            </div>
+            <div class="dev-stat-divider"></div>
+            <div class="dev-stat">
+              <span class="dev-stat-val">{yearsExp}+</span>
+              <span class="dev-stat-lbl">Années</span>
+            </div>
+            <div class="dev-stat-divider"></div>
+            <div class="dev-stat">
+              <span class="dev-stat-val">BUT</span>
+              <span class="dev-stat-lbl">Formation</span>
+            </div>
+          </div>
+
+          <div class="dev-separator"></div>
+
+          <!-- Tech stack -->
+          {topTechs.length > 0 && (
+            <div class="dev-stack">
+              <h4 class="dev-stack-title">Stack principale</h4>
+              <div class="dev-stack-tags">
+                {topTechs.map(t => <span class="dev-tag">{t}</span>)}
               </div>
             </div>
-            <div class="timeline-item" style="animation-delay: 0.4s">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <span class="timeline-year">Aujourd'hui</span>
-                <p>Chaque projet marque une étape dans mon évolution en tant que développeur.</p>
-              </div>
-            </div>
-          </div>
+          )}
 
-          <div class="story-cta">
-            <div class="cta-icon">📖</div>
-            <p>Et ce n'est que le début de l'aventure...</p>
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-value">{sortedProjects.length}</div>
-              <div class="stat-label">Projets</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value">{yearsExp}+</div>
-              <div class="stat-label">Années</div>
-            </div>
-          </div>
+          <!-- CTA -->
+          <a href="#contact" class="dev-cta-btn" id="dev-contact-cta">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Me contacter</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
         </div>
       </div>
 
@@ -448,93 +471,166 @@ const yearsExp = new Date().getFullYear() - 2021;
 
 .portfolio-content.visible { opacity: 1; transform: translateY(0); }
 
-/* Story Panel */
+/* Dev Profile Panel */
 .story-panel { position: sticky; top: 2rem; align-self: start; }
 
-.story-card {
+.dev-profile-card {
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1.5rem;
-  padding: 2.5rem;
+  padding: 2rem;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.story-header {
+/* Status bar */
+.dev-status-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  background: rgba(30, 168, 231, 0.08);
+  border: 1px solid var(--c-blue-border);
+  border-radius: 2rem;
+  align-self: flex-start;
+}
+.dev-status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  animation: statusPulse 2s ease infinite;
+}
+.dev-status-txt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--c-blue-light);
+  letter-spacing: 0.3px;
+}
+
+/* Identity */
+.dev-identity {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 2rem;
 }
-
-.story-icon {
-  width: 50px; height: 50px;
-  background: linear-gradient(135deg, var(--c-blue), var(--c-blue-light));
-  border-radius: 12px;
+.dev-avatar {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--c-blue), var(--c-violet));
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.story-icon svg { width: 24px; height: 24px; color: white; }
-.story-header h3 { font-size: 1.75rem; font-weight: 700; color: white; margin: 0; }
-
-.story-timeline { margin-bottom: 2rem; }
-
-.timeline-item {
-  display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-  opacity: 0;
-  animation: fadeInUp 0.8s ease-out forwards;
-}
-
-.timeline-dot {
-  width: 12px; height: 12px;
-  background: var(--c-blue);
-  border-radius: 50%;
-  margin-top: 0.5rem;
-  box-shadow: 0 0 0 4px var(--c-blue-subtle);
   flex-shrink: 0;
+  color: white;
 }
-
-.timeline-content { flex: 1; }
-.timeline-year {
-  display: inline-block;
-  font-size: 0.875rem;
+.dev-title {
+  font-size: 1.2rem;
   font-weight: 700;
+  color: white;
+  margin: 0 0 0.2rem;
+  line-height: 1.2;
+}
+.dev-subtitle {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.55);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Separator */
+.dev-separator {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+/* Stats */
+.dev-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0.5rem 0;
+}
+.dev-stat { text-align: center; }
+.dev-stat-val {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
   color: var(--c-blue-light);
-  margin-bottom: 0.5rem;
-  padding: 0.25rem 0.75rem;
-  background: var(--c-blue-subtle);
-  border-radius: 1rem;
+  line-height: 1;
+}
+.dev-stat-lbl {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 500;
+  margin-top: 0.3rem;
+}
+.dev-stat-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.1);
 }
 
-.timeline-content p { color: rgba(255, 255, 255, 0.7); line-height: 1.6; margin: 0; }
-
-.story-cta {
-  background: rgba(30, 168, 231, 0.05);
+/* Tech stack */
+.dev-stack { }
+.dev-stack-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin: 0 0 0.75rem;
+}
+.dev-stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.dev-tag {
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: rgba(30,168,231,0.08);
   border: 1px solid var(--c-blue-border);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
+  color: var(--c-blue-light);
+  transition: all 0.2s ease;
+}
+.dev-tag:hover {
+  background: rgba(30,168,231,0.18);
+  border-color: rgba(61,206,255,0.3);
 }
 
-.cta-icon { font-size: 2rem; margin-bottom: 0.75rem; }
-.story-cta p { color: rgba(255, 255, 255, 0.8); line-height: 1.6; margin: 0; font-weight: 500; }
-
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-.stat-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  text-align: center;
+/* CTA button */
+.dev-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--c-blue), var(--c-violet));
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(30,168,231,0.25);
+  margin-top: 0.25rem;
+}
+.dev-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(30,168,231,0.4);
 }
 
-.stat-value { font-size: 2.5rem; font-weight: 800; color: var(--c-blue-light); margin-bottom: 0.5rem; }
-.stat-label { font-size: 0.875rem; color: rgba(255, 255, 255, 0.6); font-weight: 500; }
+@keyframes statusPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(34,197,94,0.6); }
+  50% { box-shadow: 0 0 16px rgba(34,197,94,0.9); }
+}
 
 
 
@@ -559,7 +655,7 @@ const yearsExp = new Date().getFullYear() - 2021;
   position: absolute;
   width: 50%;
   height: 100%;
-  background: linear-gradient(135deg, var(--blue-deep) 0%, #0a1628 50%, var(--c-bg) 100%);
+  background: linear-gradient(135deg, var(--c-blue-deep) 0%, #0a1628 50%, var(--c-bg) 100%);
   box-shadow: 0 0.6rem 1rem rgba(0, 0, 0, 0.4);
 }
 
@@ -950,6 +1046,12 @@ const yearsExp = new Date().getFullYear() - 2021;
   const content = document.getElementById('portfolio-content');
   if (header) observer.observe(header);
   if (content) observer.observe(content);
+
+  // Smooth scroll CTA
+  document.getElementById('dev-contact-cta')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // Book functionality
   const totalPages = document.querySelectorAll('.book-page').length;

@@ -42,15 +42,15 @@ const { profile } = Astro.props;
 
   <!-- Profile Photo -->
   <div class="flex justify-center mb-3 shrink-0">
-    <div class="w-20 h-20 relative">
+    <div class="w-20 h-20 rounded-full overflow-hidden border-[3px] border-[var(--c-blue-light)] shadow-[0_0_30px_rgba(61,206,255,0.5),0_0_60px_rgba(162,89,255,0.3)] flex-shrink-0">
       {profile.photo ? (
         <img
           src={profile.photo}
           alt={profile.name}
-          class="w-full h-full rounded-full object-cover border-[3px] border-[var(--c-blue-light)] shadow-[0_0_30px_rgba(61,206,255,0.5),0_0_60px_rgba(162,89,255,0.3)]"
+          class="w-full h-full object-cover"
         />
       ) : (
-        <div class="w-full h-full rounded-full flex items-center justify-center bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border-[3px] border-[var(--c-blue-light)]">
+        <div class="w-full h-full flex items-center justify-center bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)]">
           <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
@@ -99,8 +99,8 @@ const { profile } = Astro.props;
       </a>
     </li>
     <li>
-      <a href="#cv" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="cv">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <a href={profile.cv} download class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span class="text-[0.95rem] font-medium">CV</span>
       </a>
     </li>
@@ -211,7 +211,7 @@ const { profile } = Astro.props;
     });
   });
 
-  const sections = ['hero', 'about', 'education', 'experience', 'portfolio', 'contact', 'cv'];
+  const sections = ['hero', 'about', 'education', 'experience', 'portfolio', 'contact'];
 
   function updateActiveSection() {
     const scrollPos = window.scrollY + 100;

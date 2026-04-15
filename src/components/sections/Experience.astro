@@ -1,5 +1,6 @@
 ---
 import type { Experience } from '../../data/experiences';
+import SectionHeader from '../ui/SectionHeader.astro';
 interface Props {
   experiences: Experience[];
 }
@@ -28,7 +29,6 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
   return `${y} an${y > 1 ? 's' : ''}${m > 0 ? ` ${m} mois` : ''}`;
 }
 ---
-import SectionHeader from '../ui/SectionHeader.astro';
 
 <section id="experience" class="min-h-screen flex items-center justify-center px-8 py-24 bg-gradient-to-br from-[var(--c-bg)] via-[#0a0e13] to-[var(--c-bg-2)]">
   <div class="max-w-[900px] w-full mx-auto">

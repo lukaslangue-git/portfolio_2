@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '../ui/SectionHeader.astro';
 import type { Formation } from '../../data/formations';
 interface Props {
   formations: Formation[];
@@ -18,13 +19,9 @@ function formatPeriod(dateDebut: string, dateFin: string | null, enCours: boolea
 }
 ---
 
-<section id="education" class="timeline-section">
-  <div class="timeline-container">
-    <div class="section-header" id="formation-header">
-      <h2 class="section-title">Formation</h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Mon parcours académique</p>
-    </div>
+<section id="education" class="min-h-screen flex items-center justify-center px-8 py-24">
+  <div class="max-w-[900px] w-full mx-auto">
+    <SectionHeader title="Formation" subtitle="Mon parcours académique" />
 
     <div class="zigzag-timeline" id="formation-timeline">
       {formations.map((item, index) => (
@@ -90,50 +87,6 @@ function formatPeriod(dateDebut: string, dateFin: string | null, enCours: boolea
 </section>
 
 <style>
-.timeline-section {
-  min-height: 100vh;
-  padding: 6rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--c-bg);
-}
-
-.timeline-container {
-  max-width: 900px;
-  width: 100%;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 4rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.6s ease;
-}
-.section-header.visible { opacity: 1; transform: translateY(0); }
-
-.section-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.section-divider {
-  width: 80px;
-  height: 4px;
-  margin: 0 auto 1rem;
-  background: var(--gradient-primary);
-  border-radius: 2px;
-}
-.section-subtitle {
-  font-size: 1rem;
-  color: var(--c-text-muted);
-}
-
 /* ── Zigzag container ── */
 .zigzag-timeline {
   position: relative;
@@ -386,8 +339,6 @@ function formatPeriod(dateDebut: string, dateFin: string | null, enCours: boolea
 
 /* ── Mobile ── */
 @media (max-width: 640px) {
-  .timeline-section { padding: 4rem 0.75rem; overflow-x: hidden; }
-
   /* ── Ligne : centre à 12px du bord gauche de la timeline ── */
   .zigzag-timeline::before {
     left: 11px;   /* bord gauche de la ligne de 2px → centre à 12px */
@@ -440,8 +391,6 @@ function formatPeriod(dateDebut: string, dateFin: string | null, enCours: boolea
   .zt-dot       { width: 16px; height: 16px; }
   .zt-dot-inner { width: 6px;  height: 6px; }
 
-  .section-title { font-size: 2rem; }
-
   .zt-card {
     padding: 0.9rem 1rem;
     margin-right: 8px;
@@ -458,8 +407,6 @@ function formatPeriod(dateDebut: string, dateFin: string | null, enCours: boolea
 }
 
 @media (max-width: 360px) {
-  .section-title { font-size: 1.8rem; }
-  .timeline-section { padding: 3rem 0.5rem; }
   .zt-card { padding: 0.75rem 0.85rem; }
 }
 </style>
@@ -470,9 +417,6 @@ function formatPeriod(dateDebut: string, dateFin: string | null, enCours: boolea
       if (entry.isIntersecting) entry.target.classList.add('visible');
     });
   }, { threshold: 0.15 });
-
-  const header = document.getElementById('formation-header');
-  if (header) observer.observe(header);
 
   document.querySelectorAll('#education .zt-item').forEach(el => observer.observe(el));
 

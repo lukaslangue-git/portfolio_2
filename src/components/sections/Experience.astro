@@ -28,14 +28,11 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
   return `${y} an${y > 1 ? 's' : ''}${m > 0 ? ` ${m} mois` : ''}`;
 }
 ---
+import SectionHeader from '../ui/SectionHeader.astro';
 
-<section id="experience" class="timeline-section exp-section">
-  <div class="timeline-container">
-    <div class="section-header" id="experience-header">
-      <h2 class="section-title">Expérience</h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Mon parcours professionnel</p>
-    </div>
+<section id="experience" class="min-h-screen flex items-center justify-center px-8 py-24 bg-gradient-to-br from-[var(--c-bg)] via-[#0a0e13] to-[var(--c-bg-2)]">
+  <div class="max-w-[900px] w-full mx-auto">
+    <SectionHeader title="Expérience" subtitle="Mon parcours professionnel" />
 
     <div class="zigzag-timeline" id="experience-timeline">
       {experiences.map((item, index) => (
@@ -103,53 +100,6 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
 </section>
 
 <style>
-.timeline-section {
-  min-height: 100vh;
-  padding: 6rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.exp-section {
-  background: linear-gradient(135deg, var(--c-bg) 0%, #0a0e13 50%, var(--c-bg-2) 100%);
-}
-
-.timeline-container {
-  max-width: 900px;
-  width: 100%;
-}
-
-.section-header {
-  text-align: center;
-  margin-bottom: 4rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.6s ease;
-}
-.section-header.visible { opacity: 1; transform: translateY(0); }
-
-.section-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.section-divider {
-  width: 80px;
-  height: 4px;
-  margin: 0 auto 1rem;
-  background: var(--gradient-primary);
-  border-radius: 2px;
-}
-.section-subtitle {
-  font-size: 1rem;
-  color: var(--c-text-muted);
-}
-
 /* ── Zigzag container ── */
 .zigzag-timeline {
   position: relative;
@@ -468,8 +418,6 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
 }
 
 @media (max-width: 360px) {
-  .section-title { font-size: 1.8rem; }
-  .timeline-section { padding: 3rem 0.5rem; }
   .zt-card { padding: 0.75rem 0.85rem; }
 }
 </style>
@@ -480,9 +428,6 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
       if (entry.isIntersecting) entry.target.classList.add('visible');
     });
   }, { threshold: 0.15 });
-
-  const header = document.getElementById('experience-header');
-  if (header) observer.observe(header);
 
   document.querySelectorAll('#experience .zt-item').forEach(el => observer.observe(el));
 

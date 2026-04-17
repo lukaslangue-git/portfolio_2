@@ -277,16 +277,26 @@ const { profile } = Astro.props;
     }, 5000);
   }
 
+  const EMAILJS_SERVICE_ID = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID;
+  const EMAILJS_TEMPLATE_ID = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID;
+  const EMAILJS_PUBLIC_KEY = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY;
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      showAlert('error', 'Le formulaire de contact n\'est pas encore configuré. Contactez-moi directement par email.');
+      return;
+    }
+
     setLoading(true);
 
     const formData = new FormData(form);
 
     try {
       await emailjs.send(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
         {
           from_name: formData.get('name'),
           from_email: formData.get('email'),
@@ -294,7 +304,7 @@ const { profile } = Astro.props;
           message: formData.get('message'),
           to_name: 'Lukas Langue'
         },
-        'YOUR_PUBLIC_KEY'
+        EMAILJS_PUBLIC_KEY
       );
 
       showAlert('success');

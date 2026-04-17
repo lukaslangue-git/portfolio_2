@@ -12,9 +12,9 @@ export const profile = {
   cv: "/cv/CV_Lukas_Langue.pdf",
   availability: true,
   availabilityMessage: "Disponible pour alternance",
-  availabilityDescription: "Actuellement à la recherche d'une alternance à partir de septembre 2025.",
+  availabilityDescription: "Actuellement à la recherche d'une alternance en développement web.",
   degree: "BUT Informatique",
-  year: "2ème année",
+  year: "3ème année",
   school: "IUT d'Amiens",
   languages: [
     { name: "Français", level: "Natif", flag: "🇫🇷" },

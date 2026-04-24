@@ -1,14 +1,62 @@
 ---
 import type { profile as ProfileType } from '../../data/profile';
-interface Props {
-  profile: typeof ProfileType;
-}
+interface Props { profile: typeof ProfileType; }
 const { profile } = Astro.props;
+
+// Arc "(" ouvrant vers la droite — nœuds plus grands r=20 pour icons lisibles
+const nodes = [
+  {
+    id: 'github',   label: 'GitHub',
+    href: profile.github,   target: '_blank', dl: undefined,
+    x: 112, y:  72, r: 20,
+    icon: `<polyline class="hn-ico-el" points="16 18 22 12 16 6"/><polyline class="hn-ico-el" points="8 6 2 12 8 18"/>`,
+  },
+  {
+    id: 'linkedin', label: 'LinkedIn',
+    href: profile.linkedin, target: '_blank', dl: undefined,
+    x: 200, y: 162, r: 20,
+    icon: `<path class="hn-ico-el" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10V9h4z"/><rect class="hn-ico-fill" x="2" y="9" width="4" height="12" rx="1"/><circle class="hn-ico-fill" cx="4" cy="4" r="2"/>`,
+  },
+  {
+    id: 'cv-dl',    label: 'Télécharger CV',
+    href: profile.cv,       target: '_self',  dl: 'CV_Lukas_Langue.pdf',
+    x: 232, y: 255, r: 20,
+    icon: `<path class="hn-ico-el" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline class="hn-ico-el" points="7 10 12 15 17 10"/><line class="hn-ico-el" x1="12" y1="15" x2="12" y2="3"/>`,
+  },
+  {
+    id: 'contact',  label: 'Me contacter',
+    href: '#contact',       target: '_self',  dl: undefined,
+    x: 200, y: 348, r: 20,
+    icon: `<rect class="hn-ico-el" x="2" y="4" width="20" height="16" rx="2"/><path class="hn-ico-el" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,
+  },
+  {
+    id: 'cv-view',  label: 'Voir CV',
+    href: profile.cv,       target: '_blank', dl: undefined,
+    x: 112, y: 438, r: 20,
+    icon: `<path class="hn-ico-el" d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle class="hn-ico-fill" cx="12" cy="12" r="3"/>`,
+  },
+] as const;
+
+const lines = [[0,1],[1,2],[2,3],[3,4],[1,3]] as [number,number][];
+
+const NODE_COLOR = '#1EA8E7';
+
+// Labels à droite des nœuds (l'arc ouvre vers la droite)
+function lp(x: number, y: number, r: number) {
+  const tx = x + (r + 14);
+  return { anchor: 'start' as const, tx, ty: y + 5 };
+}
+
+// Icons at ~65% of circle diameter for visual breathing room
+function iconTf(x: number, y: number, r: number) {
+  const s = r / 18;
+  return `translate(${x - 12 * s} ${y - 12 * s}) scale(${s})`;
+}
 ---
 
-<section id="hero" class="relative min-h-screen flex items-center justify-center px-8 py-8 overflow-hidden bg-gradient-to-b from-[#05050f] via-[#0a0a1a] to-[#0f0a1f]">
+<section id="hero" class="relative overflow-hidden bg-gradient-to-b from-[#05050f] via-[#0a0a1a] to-[#0f0a1f]">
 
-  <!-- Starry background — complex radial-gradient patterns, must stay in CSS -->
+  <!-- Starry background -->
   <div class="absolute inset-0 overflow-hidden z-0">
     <div class="stars-layer stars-small"></div>
     <div class="stars-layer stars-medium"></div>
@@ -16,81 +64,101 @@ const { profile } = Astro.props;
     <div class="purple-glow"></div>
   </div>
 
-  <!-- Content -->
-  <div id="hero-content" class="relative z-10 text-center max-w-[700px] opacity-0 translate-y-[30px] transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)]">
-
-    <!-- Profile photo -->
-    <div class="mx-auto mb-8 w-[180px] h-[180px] max-[768px]:w-[150px] max-[768px]:h-[150px] max-[480px]:w-[140px] max-[480px]:h-[140px] rounded-full overflow-hidden border-[3px] border-[var(--c-blue-light)] shadow-[0_0_40px_rgba(61,206,255,0.3)] flex-shrink-0">
+  <!-- Texte + avatar : centré sur l'écran entier (50vw - sidebar 240px) -->
+  <div id="hero-content" class="hero-text">
+    <div class="hero-avatar-wrap">
       {profile.photo ? (
-        <img
-          src={profile.photo}
-          alt={profile.name}
-          class="w-full h-full object-cover"
-        />
+        <img src={profile.photo} alt={profile.name} class="hero-avatar-img"/>
       ) : (
-        <div class="w-full h-full flex items-center justify-center bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)]">
+        <div class="hero-avatar-fallback">
           <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
           </svg>
         </div>
       )}
     </div>
+    <h1 class="hero-name">{profile.name}</h1>
+    <p class="hero-title-text">{profile.title}</p>
+    <p class="hero-bio">{profile.bio}</p>
 
-    <!-- Name -->
-    <h1 class="text-[3.5rem] font-extrabold mb-4 bg-gradient-to-r from-[var(--c-blue)] via-[var(--c-blue-light)] to-[var(--c-violet)] bg-clip-text text-transparent leading-[1.2] max-[768px]:text-[2.5rem] max-[480px]:text-[2.2rem] max-[360px]:text-[1.8rem]">
-      {profile.name}
-    </h1>
-
-    <!-- Title -->
-    <p class="text-[1.5rem] font-medium mb-6 text-[var(--c-text-muted)] max-[768px]:text-[1.25rem] max-[480px]:text-[1.1rem]">
-      {profile.title}
-    </p>
-
-    <!-- Bio -->
-    <p class="text-[1.125rem] leading-[1.7] mb-10 max-w-[600px] mx-auto text-[var(--c-text-muted)] max-[768px]:text-[1rem] max-[768px]:px-2">
-      {profile.bio}
-    </p>
-
-    <!-- Social buttons -->
-    <div class="flex gap-6 justify-center items-center max-[768px]:gap-4">
-      {profile.github && (
-        <a href={profile.github} target="_blank" rel="noopener noreferrer"
-          class="social-btn relative w-[50px] h-[50px] rounded-xl flex items-center justify-center no-underline transition-all duration-300 bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border border-[rgba(61,206,255,0.2)] hover:bg-[rgba(30,168,231,0.2)] hover:shadow-[0_0_20px_rgba(61,206,255,0.4)] hover:-translate-y-[3px] max-[768px]:w-[45px] max-[768px]:h-[45px]"
-          data-tooltip="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        </a>
-      )}
-      {profile.linkedin && (
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
-          class="social-btn relative w-[50px] h-[50px] rounded-xl flex items-center justify-center no-underline transition-all duration-300 bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border border-[rgba(61,206,255,0.2)] hover:bg-[rgba(30,168,231,0.2)] hover:shadow-[0_0_20px_rgba(61,206,255,0.4)] hover:-translate-y-[3px] max-[768px]:w-[45px] max-[768px]:h-[45px]"
-          data-tooltip="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        </a>
-      )}
-      {profile.cv && (
-        <a href={profile.cv} download aria-label="Télécharger le CV"
-          class="social-btn relative w-[50px] h-[50px] rounded-xl flex items-center justify-center no-underline transition-all duration-300 bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border border-[rgba(61,206,255,0.2)] hover:bg-[rgba(30,168,231,0.2)] hover:shadow-[0_0_20px_rgba(61,206,255,0.4)] hover:-translate-y-[3px] max-[768px]:w-[45px] max-[768px]:h-[45px]"
-          data-tooltip="Télécharger CV">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        </a>
-      )}
-      <a href="#contact" id="hero-contact-btn" aria-label="Me contacter"
-        class="social-btn relative w-[50px] h-[50px] rounded-xl flex items-center justify-center no-underline transition-all duration-300 bg-[var(--c-blue-subtle)] text-[var(--c-blue-light)] border border-[rgba(61,206,255,0.2)] hover:bg-[rgba(30,168,231,0.2)] hover:shadow-[0_0_20px_rgba(61,206,255,0.4)] hover:-translate-y-[3px] max-[768px]:w-[45px] max-[768px]:h-[45px]"
-        data-tooltip="Me contacter">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    <!-- Boutons visibles uniquement sur mobile (constellation cachée) -->
+    <div class="hero-mobile-btns">
+      <a href={profile.github} target="_blank" rel="noopener noreferrer" class="hero-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        GitHub
+      </a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="hero-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7H10V9h4v1.765C15.4 8.18 21 7.99 21 14.5z"/><rect x="2" y="9" width="4" height="12" rx="1"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href={profile.cv} download="CV_Lukas_Langue.pdf" class="hero-btn hero-btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger CV
+      </a>
+      <a href="#contact" class="hero-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Me contacter
       </a>
     </div>
+  </div>
+
+  <!-- Constellation : droite, peut chevaucher la div texte, pas le contenu -->
+  <div id="hero-cst-wrap" class="hero-right">
+    <svg id="hero-cst-svg" class="hero-cst" viewBox="0 0 490 510" overflow="visible"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-label="Liens et actions" role="navigation">
+      <defs>
+        <filter id="hcst-blur" x="-600%" y="-600%" width="1300%" height="1300%">
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
+        <radialGradient id="hnebula" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1EA8E7" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#1EA8E7" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <ellipse cx="245" cy="252" rx="240" ry="230" fill="url(#hnebula)"/>
+
+      {lines.map(([a, b]) => (
+        <line
+          class="hn-line"
+          x1={nodes[a].x} y1={nodes[a].y}
+          x2={nodes[b].x} y2={nodes[b].y}
+          stroke={NODE_COLOR}
+          data-a={a} data-b={b}
+        />
+      ))}
+
+      {nodes.map((n, i) => {
+        const { anchor, tx, ty } = lp(n.x, n.y, n.r);
+        return (
+          <a
+            href={n.href}
+            target={n.target}
+            download={n.dl}
+            rel={n.target === '_blank' ? 'noopener noreferrer' : undefined}
+            class={`hn-link${n.href.startsWith('#') ? ' hn-scroll' : ''}`}
+            aria-label={n.label}
+            data-bx={n.x} data-by={n.y} data-r={n.r}
+            data-anchor={anchor}
+          >
+            <circle class="hn-glow" cx={n.x} cy={n.y} r={n.r * 1.8} fill={NODE_COLOR} filter="url(#hcst-blur)"/>
+            <circle class="hn-core" cx={n.x} cy={n.y} r={n.r} fill={NODE_COLOR}/>
+            <g class="hn-icon" transform={iconTf(n.x, n.y, n.r)}>
+              <Fragment set:html={n.icon}/>
+            </g>
+            <circle class="hn-hit" cx={n.x} cy={n.y} r={n.r + 20} fill="transparent"/>
+            <text class="hn-lbl" x={tx} y={ty} text-anchor={anchor}>{n.label}</text>
+          </a>
+        );
+      })}
+    </svg>
   </div>
 </section>
 
 <style>
-/* Star layers — radial-gradient patterns cannot be expressed in Tailwind */
-.stars-layer {
-  position: absolute;
-  width: 100%; height: 100%;
-  top: 0; left: 0;
-}
+/* ── Starfield ─────────────────────────────────── */
+.stars-layer { position: absolute; width: 100%; height: 100%; top: 0; left: 0; }
 .stars-small {
   background-image:
     radial-gradient(1px 1px at 20% 30%, white, transparent),
@@ -133,65 +201,254 @@ const { profile } = Astro.props;
   animation: twinkleFast 2.5s infinite ease-in-out 0.5s;
 }
 .purple-glow {
-  position: absolute;
-  width: 100%; height: 100%;
-  top: 0; left: 0;
-  pointer-events: none;
+  position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse at 30% 20%, rgba(162, 89, 255, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+    radial-gradient(ellipse at 30% 20%, rgba(162,89,255,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(139,92,246,0.06) 0%, transparent 50%);
 }
 
-/* JS-triggered visible state */
-#hero-content.visible {
+/* ── Section ───────────────────────────────────── */
+#hero { height: 100vh; }
+
+/* ── Texte : centré sur l'écran entier ─────────── */
+/* left: 50vw - 240px (sidebar) = centre plein écran dans la zone contenu */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: calc(50vw - 240px);
+  transform: translate(-50%, calc(-50% + 30px));
+  width: 440px;
+  z-index: 20;
+  display: flex; flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+  opacity: 0;
+  transition: opacity 600ms cubic-bezier(0.4,0,0.2,1), transform 600ms cubic-bezier(0.4,0,0.2,1);
+}
+.hero-text.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, -50%);
 }
 
-/* Desktop tooltips via pseudo-elements */
-@media (min-width: 769px) {
-  .social-btn::before {
-    content: attr(data-tooltip);
-    position: absolute;
-    bottom: 110%;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0.5rem 0.875rem;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    background-color: var(--c-bg-2);
-    color: var(--c-text);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+.hero-avatar-wrap {
+  width: 160px; height: 160px; border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--c-blue-light);
+  box-shadow: 0 0 30px rgba(61,206,255,0.3), 0 0 60px rgba(162,89,255,0.2);
+  flex-shrink: 0;
+}
+.hero-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+.hero-avatar-fallback {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--c-blue-subtle); color: var(--c-blue-light);
+}
+.hero-name {
+  font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin: 0;
+  background: linear-gradient(to right, var(--c-blue), var(--c-blue-light), var(--c-violet));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-title-text { font-size: 1.4rem; font-weight: 500; color: var(--c-text-muted); margin: 0; }
+.hero-bio { font-size: 1.05rem; line-height: 1.7; color: var(--c-text-muted); margin: 0; }
+
+/* ── Constellation : droite, démarre après le centre ── */
+/* Démarre à 150px à droite du centre plein écran pour laisser de la place au texte */
+.hero-right {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(50vw - 240px + 150px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.4,0,0.2,1) 200ms;
+}
+.hero-right.visible { opacity: 1; }
+.hero-cst { width: 490px; height: 510px; flex-shrink: 0; }
+
+/* ── Constellation lines ───────────────────────── */
+.hn-line { stroke-width: 2; stroke-opacity: 0.38; }
+
+/* ── Node visuals ──────────────────────────────── */
+.hn-glow  { opacity: 0.16; transition: opacity 0.35s ease; pointer-events: none; }
+.hn-core  { transition: filter 0.35s ease; }
+.hn-hit   { cursor: pointer; }
+
+/* Labels : masqués au repos, visibles au survol */
+.hn-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  fill: rgba(255,255,255,0.92);
+  pointer-events: none; user-select: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* ── Icon elements (set:html bypasses Astro scope → :global required) ── */
+:global(.hn-ico-el) {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+:global(.hn-ico-fill) { fill: #ffffff; stroke: none; }
+
+/* ── Hover ─────────────────────────────────────── */
+.hn-link { cursor: pointer; }
+.hn-link:hover .hn-glow { opacity: 0.9; }
+.hn-link:hover .hn-core { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 18px #1EA8E7); }
+.hn-link:hover .hn-lbl  { opacity: 1; }
+.hn-link:hover :global(.hn-ico-el)   { stroke: #fff; }
+.hn-link:hover :global(.hn-ico-fill) { fill: #fff; }
+.hn-link:hover .hn-line { stroke-opacity: 0.65; }
+
+/* ── Mobile buttons (desktop: hidden) ─────────── */
+.hero-mobile-btns { display: none; }
+
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  font-size: 0.9rem; font-weight: 500;
+  color: var(--c-blue-light);
+  background: rgba(30,168,231,0.08);
+  border: 1px solid rgba(61,206,255,0.25);
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.hero-btn:hover {
+  background: rgba(30,168,231,0.16);
+  box-shadow: 0 0 14px rgba(61,206,255,0.3);
+  transform: translateY(-2px);
+}
+.hero-btn-primary {
+  background: linear-gradient(135deg, rgba(30,168,231,0.25), rgba(162,89,255,0.2));
+  border-color: rgba(61,206,255,0.4);
+  color: #fff;
+}
+.hero-btn-primary:hover {
+  background: linear-gradient(135deg, rgba(30,168,231,0.38), rgba(162,89,255,0.32));
+  box-shadow: 0 0 20px rgba(30,168,231,0.4);
+}
+
+/* ── Mobile ────────────────────────────────────── */
+@media (max-width: 768px) {
+  #hero {
+    height: auto; min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 2rem 1rem 1rem;
+    gap: 2rem;
   }
-  .social-btn::after {
-    content: '';
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 6px solid transparent;
-    border-top-color: var(--c-bg-2);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
+  .hero-text {
+    position: relative; top: auto; left: auto;
+    transform: none !important;
+    width: 100%; text-align: center; align-items: center;
   }
-  .social-btn:hover::before { opacity: 1; transform: translateX(-50%) translateY(-5px); }
-  .social-btn:hover::after { opacity: 1; }
+  .hero-text.visible { transform: none !important; }
+  .hero-right { display: none; }
+  .hero-mobile-btns {
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+  .hero-name   { font-size: 2.4rem; }
+}
+@media (max-width: 480px) {
+  .hero-name { font-size: 2rem; }
+  .hero-title-text { font-size: 1.1rem; }
+  .hero-avatar-wrap { width: 130px; height: 130px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hn-glow, .hn-core, .hn-lbl { transition: none; }
 }
 </style>
 
 <script>
+  // ── Hero entrance ───────────────────────────────
   setTimeout(() => {
     document.getElementById('hero-content')?.classList.add('visible');
+    document.getElementById('hero-cst-wrap')?.classList.add('visible');
   }, 100);
 
-  document.getElementById('hero-contact-btn')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  // ── Smooth scroll for #contact ──────────────────
+  document.querySelectorAll('.hn-scroll').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      const href = (el as HTMLAnchorElement).getAttribute('href');
+      if (href) document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    });
   });
+
+  // ── Constellation float animation (RAF, lines follow nodes) ──
+  const svg = document.getElementById('hero-cst-svg') as SVGSVGElement | null;
+  if (svg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    // [amplX, amplY, freqX (rad/ms), freqY (rad/ms), phaseX, phaseY]
+    // Amplitudes réduites pour r=20 (glow radius=52, marges réduites)
+    const FP = [
+      [12, 10, 0.00038, 0.00032, 0,    1.2],  // GitHub   (haut)
+      [10, 14, 0.00030, 0.00042, 2.1,  0.8],  // LinkedIn
+      [14, 12, 0.00035, 0.00028, 1.5,  3.0],  // DL CV    (centre)
+      [10, 14, 0.00042, 0.00033, 0.7,  1.8],  // Contact
+      [12, 10, 0.00028, 0.00045, 3.5,  2.2],  // Voir CV  (bas)
+    ];
+
+    const links   = Array.from(svg.querySelectorAll<SVGAElement>('.hn-link'));
+    const lineEls = Array.from(svg.querySelectorAll<SVGLineElement>('.hn-line'));
+    const cx = new Float64Array(links.length);
+    const cy = new Float64Array(links.length);
+
+    function frame(t: number) {
+      links.forEach((link, i) => {
+        const bx     = +link.dataset.bx!;
+        const by     = +link.dataset.by!;
+        const r      = +link.dataset.r!;
+        const anchor = link.dataset.anchor!;
+        const [ax, ay, fx, fy, px, py] = FP[i];
+
+        cx[i] = bx + Math.sin(t * fx + px) * ax;
+        cy[i] = by + Math.sin(t * fy + py) * ay;
+
+        const glow = link.querySelector<SVGCircleElement>('.hn-glow')!;
+        const core = link.querySelector<SVGCircleElement>('.hn-core')!;
+        const hit  = link.querySelector<SVGCircleElement>('.hn-hit')!;
+        const lbl  = link.querySelector<SVGTextElement>('.hn-lbl')!;
+        const icon = link.querySelector<SVGGElement>('.hn-icon')!;
+
+        glow.setAttribute('cx', String(cx[i]));
+        glow.setAttribute('cy', String(cy[i]));
+        core.setAttribute('cx', String(cx[i]));
+        core.setAttribute('cy', String(cy[i]));
+        hit.setAttribute('cx',  String(cx[i]));
+        hit.setAttribute('cy',  String(cy[i]));
+
+        // Label à droite du nœud
+        const tx = cx[i] + (r + 14);
+        lbl.setAttribute('x', String(tx));
+        lbl.setAttribute('y', String(cy[i] + 5));
+
+        const s = r / 18;
+        icon.setAttribute('transform', `translate(${cx[i] - 12 * s} ${cy[i] - 12 * s}) scale(${s})`);
+      });
+
+      // Lignes suivent les nœuds exactement
+      lineEls.forEach(line => {
+        const a = +line.dataset.a!;
+        const b = +line.dataset.b!;
+        line.setAttribute('x1', String(cx[a]));
+        line.setAttribute('y1', String(cy[a]));
+        line.setAttribute('x2', String(cx[b]));
+        line.setAttribute('y2', String(cy[b]));
+      });
+
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
 </script>

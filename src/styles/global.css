@@ -65,15 +65,25 @@
 
 html {
   scroll-behavior: smooth;
+  min-height: 100%;
+  /* Single continuous gradient across the full page height.
+     Drifts imperceptibly from blue-black (hero) to violet-black (contact). */
+  background: linear-gradient(to bottom,
+    #05050d  0%,
+    #070710 20%,
+    #080812 40%,
+    #0a0a16 60%,
+    #0c0a1a 80%,
+    #0a0618 100%
+  );
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--c-bg);
+  background: transparent;
   color: var(--c-text);
-  transition: background-color 0.3s, color 0.3s;
 }
 
 h1, h2, h3, h4, h5, h6 {

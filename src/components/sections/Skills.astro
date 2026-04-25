@@ -1,0 +1,365 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const cats = [
+  {
+    id: 'lang', name: 'LANGAGES', color: '#1EA8E7', catLx: 270, catLy: 375,
+    stars: [
+      { name: 'TypeScript', x: 185, y: 115, r: 7   },
+      { name: 'HTML / CSS', x: 345, y: 78,  r: 7   },
+      { name: 'JavaScript', x: 455, y: 175, r: 5.5 },
+      { name: 'Python',     x: 108, y: 250, r: 4   },
+      { name: 'SQL',        x: 415, y: 288, r: 4   },
+      { name: 'Java',       x: 218, y: 318, r: 3   },
+    ],
+    lines: [[0,1],[0,2],[1,2],[0,3],[3,5],[2,4],[1,5]],
+  },
+  {
+    id: 'fw', name: 'FRAMEWORKS', color: '#A259FF', catLx: 775, catLy: 365,
+    stars: [
+      { name: 'React',    x: 622, y: 112, r: 7   },
+      { name: 'Tailwind', x: 798, y: 72,  r: 7   },
+      { name: 'Node.js',  x: 922, y: 182, r: 5.5 },
+      { name: 'Astro',    x: 868, y: 298, r: 5.5 },
+      { name: 'Next.js',  x: 935, y: 75,  r: 4   },
+      { name: 'Express',  x: 665, y: 272, r: 4   },
+    ],
+    lines: [[0,1],[1,4],[1,2],[2,3],[0,5],[3,5],[0,2]],
+  },
+  {
+    id: 'tools', name: 'OUTILS DEV', color: '#3DCEFF', catLx: 272, catLy: 668,
+    stars: [
+      { name: 'Git',     x: 195, y: 448, r: 7   },
+      { name: 'VS Code', x: 108, y: 558, r: 7   },
+      { name: 'GitHub',  x: 332, y: 498, r: 5.5 },
+      { name: 'Docker',  x: 258, y: 632, r: 4   },
+      { name: 'Figma',   x: 438, y: 578, r: 4   },
+      { name: 'Linux',   x: 418, y: 452, r: 4   },
+    ],
+    lines: [[0,1],[0,2],[2,5],[2,4],[1,3],[3,2],[5,4]],
+  },
+  {
+    id: 'bureau', name: 'BUREAUTIQUE', color: '#C084FF', catLx: 755, catLy: 658,
+    stars: [
+      { name: 'Excel',       x: 612, y: 462, r: 5.5 },
+      { name: 'Word',        x: 752, y: 418, r: 5.5 },
+      { name: 'PowerPoint',  x: 892, y: 492, r: 5.5 },
+      { name: 'Notion',      x: 722, y: 608, r: 5.5 },
+    ],
+    lines: [[0,1],[1,2],[0,3],[2,3],[1,3]],
+  },
+] as const;
+
+// Background stars (absolute-positioned SVG covers full section)
+const bgStars = [
+  {x:42,y:28,r:1.2,o:.38},{x:152,y:12,r:1,o:.22},{x:278,y:38,r:1.4,o:.3},{x:405,y:18,r:1,o:.28},
+  {x:528,y:32,r:1.2,o:.35},{x:662,y:14,r:1,o:.22},{x:782,y:28,r:1.4,o:.4},{x:888,y:15,r:1,o:.28},
+  {x:958,y:42,r:1.2,o:.32},{x:18,y:68,r:1,o:.35},{x:88,y:82,r:1.4,o:.28},{x:225,y:65,r:1,o:.22},
+  {x:348,y:80,r:1.2,o:.32},{x:465,y:68,r:1,o:.38},{x:578,y:76,r:1.4,o:.3},{x:705,y:62,r:1,o:.25},
+  {x:818,y:78,r:1.2,o:.35},{x:942,y:64,r:1,o:.22},{x:62,y:148,r:1,o:.28},{x:175,y:162,r:1.4,o:.38},
+  {x:305,y:144,r:1.2,o:.32},{x:442,y:158,r:1,o:.28},{x:552,y:142,r:1,o:.22},{x:682,y:156,r:1.4,o:.35},
+  {x:795,y:130,r:1,o:.28},{x:918,y:144,r:1.2,o:.32},{x:35,y:228,r:1.4,o:.38},{x:145,y:238,r:1,o:.22},
+  {x:272,y:215,r:1.2,o:.32},{x:412,y:232,r:1,o:.28},{x:525,y:222,r:1.4,o:.35},{x:645,y:235,r:1,o:.22},
+  {x:772,y:218,r:1,o:.28},{x:885,y:230,r:1.4,o:.32},{x:5,y:308,r:1,o:.38},{x:118,y:298,r:1.2,o:.28},
+  {x:242,y:312,r:1,o:.22},{x:372,y:302,r:1.4,o:.32},{x:495,y:315,r:1,o:.28},{x:615,y:298,r:1.2,o:.35},
+  {x:742,y:308,r:1,o:.22},{x:855,y:302,r:1.4,o:.32},{x:975,y:312,r:1,o:.28},{x:52,y:388,r:1.2,o:.35},
+  {x:162,y:402,r:1,o:.28},{x:288,y:385,r:1.4,o:.32},{x:422,y:395,r:1,o:.22},{x:545,y:385,r:1.2,o:.38},
+  {x:665,y:398,r:1,o:.28},{x:785,y:382,r:1.4,o:.32},{x:905,y:392,r:1,o:.22},{x:25,y:468,r:1,o:.28},
+  {x:135,y:482,r:1.4,o:.35},{x:265,y:472,r:1.2,o:.38},{x:392,y:485,r:1,o:.28},{x:515,y:475,r:1,o:.22},
+  {x:635,y:488,r:1.4,o:.32},{x:755,y:472,r:1,o:.28},{x:875,y:482,r:1.2,o:.35},{x:978,y:468,r:1,o:.28},
+  {x:72,y:558,r:1.4,o:.32},{x:182,y:572,r:1,o:.22},{x:308,y:558,r:1.2,o:.35},{x:442,y:568,r:1,o:.28},
+  {x:562,y:555,r:1,o:.22},{x:682,y:572,r:1.4,o:.32},{x:802,y:558,r:1,o:.28},{x:925,y:568,r:1.2,o:.38},
+  {x:45,y:638,r:1,o:.28},{x:155,y:652,r:1.4,o:.32},{x:282,y:638,r:1.2,o:.35},{x:412,y:648,r:1,o:.22},
+  {x:535,y:635,r:1,o:.28},{x:655,y:648,r:1.4,o:.32},{x:775,y:635,r:1,o:.38},{x:895,y:645,r:1.2,o:.28},
+  {x:18,y:718,r:1.4,o:.32},{x:138,y:728,r:1,o:.22},{x:262,y:718,r:1.2,o:.35},{x:392,y:722,r:1,o:.28},
+  {x:515,y:712,r:1,o:.22},{x:635,y:725,r:1.4,o:.32},{x:755,y:715,r:1,o:.28},{x:872,y:722,r:1.2,o:.38},
+  {x:962,y:712,r:1,o:.28},{x:82,y:795,r:1.2,o:.32},{x:202,y:808,r:1,o:.22},{x:325,y:795,r:1.4,o:.35},
+  {x:445,y:802,r:1,o:.28},{x:565,y:792,r:1.2,o:.32},{x:685,y:805,r:1,o:.38},{x:805,y:795,r:1.4,o:.28},
+  {x:925,y:802,r:1,o:.22},
+];
+
+function lp(x: number, y: number, r: number) {
+  const anchor = x >= 500 ? 'end' : 'start';
+  const tx = x + (anchor === 'start' ? r + 9 : -(r + 9));
+  const ty = y <= 80 ? y + 18 : y + 5;
+  return { anchor, tx, ty };
+}
+---
+
+<section id="skills" class="sk-section">
+  <!-- Full-section starfield background -->
+  <svg class="sk-bg" viewBox="0 0 1000 820" preserveAspectRatio="xMidYMid slice"
+       xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    {bgStars.map(s => <circle cx={s.x} cy={s.y} r={s.r} fill={`rgba(255,255,255,${s.o})`}/>)}
+  </svg>
+
+  <div class="sk-wrap">
+    <SectionHeader title="Compétences" />
+
+    <figure class="sk-map" id="sk-map" aria-label="Carte des compétences">
+      <svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg"
+           class="sk-svg" preserveAspectRatio="xMidYMid meet"
+           role="img" aria-hidden="true">
+        <defs>
+          <filter id="sk-blur" x="-800%" y="-800%" width="1700%" height="1700%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+        </defs>
+
+        {cats.map(c => (
+          <g class="cst" data-cat={c.id} tabindex="0" aria-label={c.name}>
+            {c.lines.map(([a, b]) => (
+              <line class="c-line"
+                x1={c.stars[a].x} y1={c.stars[a].y}
+                x2={c.stars[b].x} y2={c.stars[b].y}
+                stroke={c.color}
+              />
+            ))}
+            {c.stars.map(s => {
+              const { anchor, tx, ty } = lp(s.x, s.y, s.r);
+              return (
+                <g class="s-node">
+                  <circle class="s-glow" cx={s.x} cy={s.y} r={s.r * 2.8}
+                    fill={c.color} filter="url(#sk-blur)"/>
+                  <circle class="s-core" cx={s.x} cy={s.y} r={s.r} fill={c.color}>
+                    <title>{s.name}</title>
+                  </circle>
+                  <circle class="s-hit"  cx={s.x} cy={s.y} r={s.r + 14} fill="transparent"/>
+                  <text class="s-lbl" x={tx} y={ty} text-anchor={anchor} fill="rgba(255,255,255,0.78)">{s.name}</text>
+                </g>
+              );
+            })}
+            <text class="cat-lbl" x={c.catLx} y={c.catLy} text-anchor="middle" fill={c.color}>{c.name}</text>
+          </g>
+        ))}
+      </svg>
+
+      <figcaption class="sk-legend">
+        {([['Expert','14px'],['Avancé','11px'],['Intermédiaire','8px'],['Débutant','6px']] as [string,string][]).map(([label, size]) => (
+          <span class="lg-item">
+            <span class="lg-dot" style={`width:${size};height:${size};`}></span>
+            {label}
+          </span>
+        ))}
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Mobile: card grid -->
+  <div class="mob-grid" id="mob-grid">
+    {cats.map(c => (
+      <div class="mob-panel" style={`--cc:${c.color};`}>
+        <p class="mob-pname">{c.name}</p>
+        <div class="mob-chips">
+          {c.stars.map(s => (
+            <span class="mob-chip" style={`font-size:${0.58 + (s.r - 3) * 0.055}rem;`}>
+              {s.name}
+            </span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+/* ── Section ───────────────────────────────────── */
+.sk-section {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sk-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sk-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 4rem 2rem 1.5rem;
+  gap: 1.5rem;
+  min-height: 0;
+}
+
+/* ── Constellation map ─────────────────────────── */
+.sk-map {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+}
+.sk-map.visible { opacity: 1; transform: translateY(0); }
+
+.sk-svg {
+  flex: 1;
+  width: 100%;
+  min-height: 420px;
+  display: block;
+}
+
+/* ── Lines ─────────────────────────────────────── */
+.c-line {
+  stroke-width: 1;
+  stroke-opacity: 0.15;
+  transition: stroke-opacity 0.4s ease;
+}
+.cst:hover .c-line,
+.cst:focus-within .c-line { stroke-opacity: 0.6; }
+
+/* ── Glow ──────────────────────────────────────── */
+.s-glow {
+  opacity: 0.42;
+  transition: opacity 0.4s ease;
+}
+.cst:hover .s-glow,
+.cst:focus-within .s-glow { opacity: 0.88; }
+
+/* ── Core ──────────────────────────────────────── */
+.s-core { transition: filter 0.4s ease; }
+
+.cst[data-cat="lang"]:hover   .s-core,
+.cst[data-cat="lang"]:focus-within .s-core  { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #1EA8E7); }
+.cst[data-cat="fw"]:hover     .s-core,
+.cst[data-cat="fw"]:focus-within .s-core    { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #A259FF); }
+.cst[data-cat="tools"]:hover  .s-core,
+.cst[data-cat="tools"]:focus-within .s-core { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #3DCEFF); }
+.cst[data-cat="bureau"]:hover .s-core,
+.cst[data-cat="bureau"]:focus-within .s-core{ filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #C084FF); }
+
+/* ── Labels ────────────────────────────────────── */
+.s-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.72;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  user-select: none;
+}
+.cst:hover .s-lbl,
+.cst:focus-within .s-lbl { opacity: 1; }
+
+.cat-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  opacity: 0.65;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  user-select: none;
+}
+.cst:hover .cat-lbl,
+.cst:focus-within .cat-lbl { opacity: 1; }
+
+.cst:focus { outline: none; }
+
+/* ── Legend ────────────────────────────────────── */
+.sk-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  flex-shrink: 0;
+  padding-bottom: 0.5rem;
+}
+.lg-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: rgba(163,179,194,0.45);
+  white-space: nowrap;
+}
+.lg-dot { border-radius: 50%; background: rgba(163,179,194,0.28); flex-shrink: 0; }
+
+/* ── Mobile ────────────────────────────────────── */
+.mob-grid { display: none; }
+
+@media (max-width: 768px) {
+  .sk-wrap   { display: none; }
+  .sk-section { min-height: auto; padding: 4rem 1rem 2.5rem; gap: 1.25rem; }
+  .sk-bg { display: none; }
+
+  .mob-grid {
+    display: grid;
+    position: relative;
+    z-index: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0 1rem 1.5rem;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s;
+  }
+  .mob-grid.visible { opacity: 1; transform: translateY(0); }
+
+  .mob-panel {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid color-mix(in srgb, var(--cc) 22%, transparent);
+    border-top: 2px solid color-mix(in srgb, var(--cc) 55%, transparent);
+    border-radius: 1rem;
+    padding: 0.85rem 0.75rem;
+  }
+  .mob-pname {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.57rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--cc);
+    margin: 0 0 0.6rem;
+    opacity: 0.85;
+  }
+  .mob-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .mob-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    color: var(--cc);
+    background: color-mix(in srgb, var(--cc) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--cc) 28%, transparent);
+    border-radius: 999px;
+    padding: 0.18rem 0.45rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .mob-grid  { gap: 0.5rem; padding: 0 0.5rem 1rem; }
+  .mob-panel { padding: 0.7rem 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-map, .mob-grid { transition: opacity 0.3s ease; }
+  .s-glow, .s-core, .c-line, .s-lbl, .cat-lbl { transition: none; }
+}
+</style>
+
+<script>
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.05 }
+  );
+  const map  = document.getElementById('sk-map');
+  const grid = document.getElementById('mob-grid');
+  if (map)  obs.observe(map);
+  if (grid) obs.observe(grid);
+</script>

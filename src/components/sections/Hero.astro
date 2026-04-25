@@ -129,6 +129,9 @@ function iconTf(x: number, y: number, r: number) {
         />
       ))}
 
+
+
+
       {nodes.map((n, i) => {
         const { anchor, tx, ty } = lp(n.x, n.y, n.r);
         return (
@@ -271,6 +274,7 @@ function iconTf(x: number, y: number, r: number) {
 /* ── Constellation lines ───────────────────────── */
 .hn-line { stroke-width: 2; stroke-opacity: 0.38; }
 
+
 /* ── Node visuals ──────────────────────────────── */
 .hn-glow  { opacity: 0.16; transition: opacity 0.35s ease; pointer-events: none; }
 .hn-core  { transition: filter 0.35s ease; }
@@ -400,6 +404,7 @@ function iconTf(x: number, y: number, r: number) {
 
     const links   = Array.from(svg.querySelectorAll<SVGAElement>('.hn-link'));
     const lineEls = Array.from(svg.querySelectorAll<SVGLineElement>('.hn-line'));
+
     const cx = new Float64Array(links.length);
     const cy = new Float64Array(links.length);
 

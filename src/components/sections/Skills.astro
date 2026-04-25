@@ -1,54 +1,63 @@
 ---
 import SectionHeader from '../ui/SectionHeader.astro';
+import { skillLevels, levelToRadius } from '../../data/skills';
 
-const cats = [
+const catsRaw = [
   {
     id: 'lang', name: 'LANGAGES', color: '#1EA8E7', catLx: 270, catLy: 375,
     stars: [
-      { name: 'TypeScript', x: 185, y: 115, r: 7   },
-      { name: 'HTML / CSS', x: 345, y: 78,  r: 7   },
-      { name: 'JavaScript', x: 455, y: 175, r: 5.5 },
-      { name: 'Python',     x: 108, y: 250, r: 4   },
-      { name: 'SQL',        x: 415, y: 288, r: 4   },
-      { name: 'Java',       x: 218, y: 318, r: 3   },
+      { name: 'TypeScript', x: 185, y: 115 },
+      { name: 'HTML / CSS', x: 345, y: 78  },
+      { name: 'JavaScript', x: 455, y: 175 },
+      { name: 'Python',     x: 108, y: 250 },
+      { name: 'SQL',        x: 415, y: 288 },
+      { name: 'Java',       x: 218, y: 318 },
     ],
-    lines: [[0,1],[0,2],[1,2],[0,3],[3,5],[2,4],[1,5]],
+    lines: [[0,1],[0,2],[1,2],[0,3],[3,5],[2,4],[1,5]] as [number,number][],
   },
   {
     id: 'fw', name: 'FRAMEWORKS', color: '#A259FF', catLx: 775, catLy: 365,
     stars: [
-      { name: 'React',    x: 622, y: 112, r: 7   },
-      { name: 'Tailwind', x: 798, y: 72,  r: 7   },
-      { name: 'Node.js',  x: 922, y: 182, r: 5.5 },
-      { name: 'Astro',    x: 868, y: 298, r: 5.5 },
-      { name: 'Next.js',  x: 935, y: 75,  r: 4   },
-      { name: 'Express',  x: 665, y: 272, r: 4   },
+      { name: 'React',    x: 622, y: 112 },
+      { name: 'Tailwind', x: 798, y: 72  },
+      { name: 'Node.js',  x: 922, y: 182 },
+      { name: 'Astro',    x: 868, y: 298 },
+      { name: 'Next.js',  x: 935, y: 75  },
+      { name: 'Express',  x: 665, y: 272 },
     ],
-    lines: [[0,1],[1,4],[1,2],[2,3],[0,5],[3,5],[0,2]],
+    lines: [[0,1],[1,4],[1,2],[2,3],[0,5],[3,5],[0,2]] as [number,number][],
   },
   {
     id: 'tools', name: 'OUTILS DEV', color: '#3DCEFF', catLx: 272, catLy: 668,
     stars: [
-      { name: 'Git',     x: 195, y: 448, r: 7   },
-      { name: 'VS Code', x: 108, y: 558, r: 7   },
-      { name: 'GitHub',  x: 332, y: 498, r: 5.5 },
-      { name: 'Docker',  x: 258, y: 632, r: 4   },
-      { name: 'Figma',   x: 438, y: 578, r: 4   },
-      { name: 'Linux',   x: 418, y: 452, r: 4   },
+      { name: 'Git',     x: 195, y: 448 },
+      { name: 'VS Code', x: 108, y: 558 },
+      { name: 'GitHub',  x: 332, y: 498 },
+      { name: 'Docker',  x: 258, y: 632 },
+      { name: 'Figma',   x: 438, y: 578 },
+      { name: 'Linux',   x: 418, y: 452 },
     ],
-    lines: [[0,1],[0,2],[2,5],[2,4],[1,3],[3,2],[5,4]],
+    lines: [[0,1],[0,2],[2,5],[2,4],[1,3],[3,2],[5,4]] as [number,number][],
   },
   {
     id: 'bureau', name: 'BUREAUTIQUE', color: '#C084FF', catLx: 755, catLy: 658,
     stars: [
-      { name: 'Excel',       x: 612, y: 462, r: 5.5 },
-      { name: 'Word',        x: 752, y: 418, r: 5.5 },
-      { name: 'PowerPoint',  x: 892, y: 492, r: 5.5 },
-      { name: 'Notion',      x: 722, y: 608, r: 5.5 },
+      { name: 'Excel',      x: 612, y: 462 },
+      { name: 'Word',       x: 752, y: 418 },
+      { name: 'PowerPoint', x: 892, y: 492 },
+      { name: 'Notion',     x: 722, y: 608 },
     ],
-    lines: [[0,1],[1,2],[0,3],[2,3],[1,3]],
+    lines: [[0,1],[1,2],[0,3],[2,3],[1,3]] as [number,number][],
   },
-] as const;
+];
+
+const cats = catsRaw.map(cat => ({
+  ...cat,
+  stars: cat.stars.map(s => ({
+    ...s,
+    r: levelToRadius[skillLevels[s.name] ?? 'initiation'],
+  })),
+}));
 
 // Background stars (absolute-positioned SVG covers full section)
 const bgStars = [
@@ -120,12 +129,13 @@ function lp(x: number, y: number, r: number) {
               return (
                 <g class="s-node">
                   <circle class="s-glow" cx={s.x} cy={s.y} r={s.r * 2.8}
-                    fill={c.color} filter="url(#sk-blur)"/>
+                    fill={c.color} filter="url(#sk-blur)"
+                    style={`--glow-o:${(0.42 * s.r / 14).toFixed(3)}`}/>
                   <circle class="s-core" cx={s.x} cy={s.y} r={s.r} fill={c.color}>
                     <title>{s.name}</title>
                   </circle>
                   <circle class="s-hit"  cx={s.x} cy={s.y} r={s.r + 14} fill="transparent"/>
-                  <text class="s-lbl" x={tx} y={ty} text-anchor={anchor} fill="rgba(255,255,255,0.78)">{s.name}</text>
+                  <text class="s-lbl" x={tx} y={ty} text-anchor={anchor}>{s.name}</text>
                 </g>
               );
             })}
@@ -135,7 +145,7 @@ function lp(x: number, y: number, r: number) {
       </svg>
 
       <figcaption class="sk-legend">
-        {([['Expert','14px'],['Avancé','11px'],['Intermédiaire','8px'],['Débutant','6px']] as [string,string][]).map(([label, size]) => (
+        {([['Autonome','14px'],['Confortable','11px'],['Progression','8px'],['Initiation','6px']] as [string,string][]).map(([label, size]) => (
           <span class="lg-item">
             <span class="lg-dot" style={`width:${size};height:${size};`}></span>
             {label}
@@ -180,6 +190,8 @@ function lp(x: number, y: number, r: number) {
   height: 100%;
   pointer-events: none;
   z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
 }
 
 .sk-wrap {
@@ -224,13 +236,15 @@ function lp(x: number, y: number, r: number) {
 .cst:hover .c-line,
 .cst:focus-within .c-line { stroke-opacity: 0.6; }
 
-/* ── Glow ──────────────────────────────────────── */
+/* ── Glow (proportionnel au rayon via --glow-o) ── */
 .s-glow {
-  opacity: 0.42;
+  opacity: var(--glow-o, 0.42);
   transition: opacity 0.4s ease;
 }
 .cst:hover .s-glow,
-.cst:focus-within .s-glow { opacity: 0.88; }
+.cst:focus-within .s-glow {
+  opacity: min(calc(var(--glow-o, 0.42) * 2.1), 0.9);
+}
 
 /* ── Core ──────────────────────────────────────── */
 .s-core { transition: filter 0.4s ease; }
@@ -249,7 +263,12 @@ function lp(x: number, y: number, r: number) {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px;
   font-weight: 500;
-  opacity: 0.72;
+  fill: rgba(255,255,255,0.85);
+  stroke: rgba(5,5,13,0.95);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  opacity: 0.78;
   transition: opacity 0.4s ease;
   pointer-events: none;
   user-select: none;
@@ -277,20 +296,29 @@ function lp(x: number, y: number, r: number) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.75rem;
+  gap: 0;
   flex-shrink: 0;
-  padding-bottom: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(61,206,255,0.1);
+  border-radius: 9999px;
+  width: fit-content;
+  margin: 0 auto 0.5rem;
 }
 .lg-item {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
-  color: rgba(163,179,194,0.45);
+  font-size: 0.72rem;
+  color: rgba(163,179,194,0.7);
   white-space: nowrap;
+  padding: 0 1rem;
 }
-.lg-dot { border-radius: 50%; background: rgba(163,179,194,0.28); flex-shrink: 0; }
+.lg-item + .lg-item {
+  border-left: 1px solid rgba(61,206,255,0.12);
+}
+.lg-dot { border-radius: 50%; background: rgba(163,179,194,0.5); flex-shrink: 0; }
 
 /* ── Mobile ────────────────────────────────────── */
 .mob-grid { display: none; }

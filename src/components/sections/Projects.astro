@@ -149,6 +149,7 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
         </div>
       </div>
 
+      <!-- ── Book expand backdrop (appended to body via JS) ── -->
       <!-- ── Book (UNTOUCHED) ── -->
       <div class="wrapper" id="book-wrapper">
         <!-- Cover -->
@@ -780,6 +781,8 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
 }
 
 
+/* backdrop géré entièrement en inline JS → pas de règle CSS nécessaire */
+
 /* ════════════════════════════════════════════
    BOOK — NE PAS TOUCHER
    ════════════════════════════════════════════ */
@@ -976,6 +979,7 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
   font-size: 0.9rem;
 }
 
+.project-name { color: rgba(0,0,0,0.8); font-weight: 500; }
 .page-number { color: var(--color-text-muted); font-style: italic; }
 
 .project-content h2 { color: var(--color-primary-dark); margin-bottom: 1rem; font-size: 1.4rem; }
@@ -1370,15 +1374,103 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
 
   const openBookBtn = document.getElementById('open-book-btn');
   const coverLeft = document.querySelector('.cover-left') as HTMLElement | null;
-  const bookWrapper = document.getElementById('book-wrapper');
+  const bookWrapper = document.getElementById('book-wrapper') as HTMLElement | null;
+
+  // ── Backdrop appended to body ──
+  const backdrop = document.createElement('div');
+  backdrop.id = 'book-backdrop';
+  document.body.appendChild(backdrop);
+
+  let bookExpanded = false;
+  let origParent: HTMLElement | null = null;
+  let origNextSibling: Element | null = null;
+
+  function expandWrapper() {
+    if (!bookWrapper) return;
+    bookExpanded = true;
+
+    // FLIP – Step 1 : capturer la position ACTUELLE avant tout changement
+    const firstRect = bookWrapper.getBoundingClientRect();
+
+    const targetW    = Math.min(window.innerWidth  * 0.92, 1300);
+    const targetH    = Math.min(window.innerHeight * 0.86, 760);
+    const targetTop  = (window.innerHeight - targetH) / 2;
+    const targetLeft = (window.innerWidth  - targetW) / 2;
+
+    origParent      = bookWrapper.parentElement as HTMLElement;
+    origNextSibling = bookWrapper.nextElementSibling;
+
+    // Déplacer vers body → échappe le stacking context de .portfolio-content
+    document.body.appendChild(bookWrapper);
+
+    // Backdrop opaque instantanément
+    backdrop.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:1003;pointer-events:auto;cursor:default;';
+    document.body.style.overflow = 'hidden';
+
+    // FLIP – Step 2 : placer à la POSITION FINALE (taille plein écran), sans transition
+    bookWrapper.style.cssText = `position:fixed;top:${targetTop}px;left:${targetLeft}px;width:${targetW}px;height:${targetH}px;z-index:1004;opacity:1;transition:none;`;
+
+    // FLIP – Step 3 : INVERSER — appliquer un transform qui ramène visuellement
+    // le wrapper à sa position/taille d'origine
+    const scaleX = firstRect.width  / targetW;
+    const fromCX = firstRect.left   + firstRect.width  / 2;
+    const fromCY = firstRect.top    + firstRect.height / 2;
+    const toCX   = targetLeft       + targetW           / 2;
+    const toCY   = targetTop        + targetH           / 2;
+    bookWrapper.style.transform = `translate(${fromCX - toCX}px, ${fromCY - toCY}px) scale(${scaleX})`;
+
+    // FLIP – Step 4 : JOUER — animer vers la position finale (transform identity)
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!bookWrapper) return;
+      bookWrapper.style.transition = 'transform 0.55s cubic-bezier(.22,1,.36,1)';
+      bookWrapper.style.transform  = 'translate(0px,0px) scale(1)';
+      backdrop.style.setProperty('backdrop-filter', 'blur(6px)');
+      backdrop.style.setProperty('-webkit-backdrop-filter', 'blur(6px)');
+    }));
+  }
+
+  function collapseWrapper() {
+    if (!bookWrapper) return;
+    bookExpanded = false;
+
+    bookWrapper.style.transition = 'transform 0.38s cubic-bezier(.4,0,.2,1), opacity 0.32s ease';
+    bookWrapper.style.transform  = 'scale(0.9)';
+    bookWrapper.style.opacity    = '0';
+
+    backdrop.style.transition    = 'opacity 0.32s ease';
+    backdrop.style.opacity       = '0';
+    backdrop.style.pointerEvents = 'none';
+    document.body.style.overflow = '';
+
+    setTimeout(() => {
+      if (!bookWrapper) return;
+      bookWrapper.style.cssText = '';
+      backdrop.style.cssText    = '';
+      if (origParent) {
+        if (origNextSibling && origNextSibling.parentElement === origParent) {
+          origParent.insertBefore(bookWrapper, origNextSibling);
+        } else {
+          origParent.appendChild(bookWrapper);
+        }
+      }
+      origParent = null;
+      origNextSibling = null;
+    }, 400);
+  }
 
   function openCover() {
     if (!coverLeft) return;
-    coverLeft.classList.add('opened');
+    // 1. Expand to fullscreen first (FLIP animation: 0.55s)
+    expandWrapper();
+    // 2. Cover flip APRÈS l'expand, pour une animation en deux temps propre
     setTimeout(() => {
-      if (openBookBtn) (openBookBtn as HTMLElement).style.display = 'none';
-    }, 600);
-    setTimeout(() => { coverLeft.style.zIndex = '10'; }, 1000);
+      if (!coverLeft) return;
+      coverLeft.classList.add('opened');
+      setTimeout(() => {
+        if (openBookBtn) (openBookBtn as HTMLElement).style.display = 'none';
+      }, 600);
+      setTimeout(() => { coverLeft.style.zIndex = '10'; }, 1000);
+    }, 500);
   }
 
   function closeCover() {
@@ -1390,6 +1482,7 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
       coverLeft.classList.remove('closing');
       if (openBookBtn) (openBookBtn as HTMLElement).style.display = '';
     }, 500);
+    collapseWrapper();
   }
 
   coverLeft?.addEventListener('click', () => {
@@ -1437,6 +1530,23 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
     }
 
     setTimeout(closeCover, total * 150 + 500);
+  });
+
+  // Close on backdrop click
+  backdrop.addEventListener('click', () => {
+    if (!bookExpanded) return;
+    if (coverLeft?.classList.contains('opened')) {
+      document.getElementById('close-book-btn')?.click();
+    } else {
+      collapseWrapper();
+    }
+  });
+
+  // Close on ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && bookExpanded) {
+      document.getElementById('close-book-btn')?.click();
+    }
   });
 
   updateZIndex();

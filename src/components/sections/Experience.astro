@@ -1,6 +1,7 @@
 ---
 import type { Experience } from '../../data/experiences';
 import SectionHeader from '../ui/SectionHeader.astro';
+import AnecdoteBook from '../ui/AnecdoteBook.astro';
 interface Props {
   experiences: Experience[];
 }
@@ -42,7 +43,40 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
           id={`exp-item-${item.id}`}
         >
           <!-- Card -->
-          <div class="zt-card">
+          <div class="zt-card" style="position:relative;">
+            {item.id === 1 && (
+              <span style="position:absolute;top:10px;right:10px;z-index:10;">
+                <AnecdoteBook id={`exp-anecdote-${item.id}`}>
+                  <Fragment slot="left">
+                    <h3>L'empoisonnement de l'IA</h3>
+                    <p>
+                      Lors de mon stage, j'ai découvert un phénomène troublant&nbsp;:
+                      notre outil d'assistance IA générait des suggestions de code
+                      avec des dépendances obsolètes — parfois avec des CVE critiques.
+                    </p>
+                    <p>
+                      Après investigation, la cause&nbsp;: les données d'entraînement
+                      contenaient des milliers de vieux tutoriels Stack Overflow jamais
+                      mis à jour. L'IA <strong>reproduisait des patterns dangereux</strong>
+                      avec une confiance absolue.
+                    </p>
+                  </Fragment>
+                  <Fragment slot="right">
+                    <h3>Ce que j'en ai retenu</h3>
+                    <p>
+                      On ne peut pas faire confiance aveuglément à un LLM pour la
+                      sécurité des dépendances. J'ai mis en place un audit automatique
+                      (<code>npm audit</code> + Dependabot) sur chaque PR.
+                    </p>
+                    <p>
+                      Cette expérience m'a appris à traiter les suggestions IA comme
+                      un <strong>point de départ à vérifier</strong>, pas comme une
+                      vérité absolue — surtout pour tout ce qui touche à la sécurité.
+                    </p>
+                  </Fragment>
+                </AnecdoteBook>
+              </span>
+            )}
             <div class={`zt-badge ${item.en_cours ? 'badge-current' : 'badge-done'}`}>
               {item.en_cours ? '● En cours' : '✓ Terminé'}
             </div>

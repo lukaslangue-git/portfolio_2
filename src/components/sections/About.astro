@@ -38,20 +38,43 @@ const levelToWidth = (level: string) => {
 
             <!-- Left: ASCII avatar + sys-stats + CV -->
             <div class="card-photo-col">
-              <pre class="ascii-avatar" aria-hidden="true">╔══════════╗
-║ ●      ● ║
-║  ──────  ║
-║  ██████  ║
-╚═════╤════╝
-      ║
-   ╔══╩══╗
-   ╚═════╝</pre>
-
-              <div class="sys-stats" aria-hidden="true">
-                <p class="sys-stat"><span class="stat-key">SYS</span> portfolio_v2</p>
-                <p class="sys-stat"><span class="stat-key">MEM</span> <span class="stat-bar">███████</span> 87%</p>
-                <p class="sys-stat"><span class="stat-key">NET</span> <span class="stat-ok">●</span> online</p>
-              </div>
+              <pre class="ascii-avatar" aria-hidden="true">
+                ==++*++*+*****#*#***
+            ++++++++****#****#*####*##
+       ===++++*+******###############%#
+     ++=++++++***+****##############%#%#
+     =++++++*+*******###############%%%%#
+    +++++++***********###########%#%%%%%#
+     ==++++********+++=+++++****###%%%%%%#
+   ====++++**+++==========+++++***###%%%%##
+   ===++++++==------=======+++++*****##%%%%
+   ===+++++=--------=======++++++******##%%%
+   ==+++++=---------========+=++++***#*###%%
+    +++++=-----------=========+++++**#####%#
+    +++===----------=========+++**##########
+    +++==--:--====++++=====+*#********###*##
+     +===----++++++++++*+++*-*#*#********=#
+     ===----====++**++++=++****#*######**##
+      ==-:+===+=***++*+==-=***************###
+       =+--=++++==++++==--=+*****++++++*+*****
+        +=-======++==-----=+****+++++++++******
+     ==-----=-====------:-==+******+++*********
+     =--------======+==-=-++*****++++++*******
+     =-==:-------=====-=*==*******++++*****###
+      ===---------====--=+++**##****++****#**#
+      ------------===-==+**++****##**+****#**
+       -----------==+===++***#***#***+****
+        -==-------=+=----==+++*****++****#
+            ------===---==+++******+*****#
+             ------=----=====++***+*****#
+             --------------=++***+*****##
+             :---------=--=+++********#*#
+              :-----=====++++***###*****#
+              ------+++*******#####*****#
+              -------=++*******#********#
+             :--------===+++++++***+****#+*
+           :-=::---------==+++++++++++***#++
+        :-:-=*-:----------==++++++++++***#==++    </pre>
 
               {profile.cv && (
                 <div class="cv-actions">
@@ -344,14 +367,15 @@ const levelToWidth = (level: string) => {
 
 .ascii-avatar {
   font-family: 'JetBrains Mono', 'Courier New', monospace;
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: 0.38rem;
+  line-height: 1;
+  letter-spacing: 0;
   color: var(--c-blue);
-  text-shadow:
-    0 0 8px rgba(61, 206, 255, 0.7),
-    0 0 20px rgba(61, 206, 255, 0.3);
+  text-shadow: 0 0 3px rgba(61, 206, 255, 0.6);
   margin: 0;
   white-space: pre;
+  overflow: hidden;
+  max-width: 100%;
   user-select: none;
 }
 
@@ -674,7 +698,7 @@ const levelToWidth = (level: string) => {
 @media (min-width: 641px) and (max-width: 900px) {
   .card-body        { padding: 1.5rem 2rem; gap: 1.75rem; }
   .card-photo-col   { width: 155px; }
-  .ascii-avatar     { font-size: 0.85rem; }
+  .ascii-avatar     { font-size: 0.32rem; }
   .sys-stat         { font-size: 0.65rem; }
   .cv-btn           { font-size: 0.68rem; padding: 0.45rem 0.6rem; }
   .term-field       { font-size: 0.77rem; }
@@ -705,7 +729,7 @@ const levelToWidth = (level: string) => {
 
   /* Left column — narrower, no sys-stats */
   .card-photo-col { width: 100px; justify-content: flex-start; gap: 0.75rem; }
-  .ascii-avatar   { font-size: 0.62rem; }
+  .ascii-avatar   { font-size: 0.21rem; }
   .sys-stats      { display: none; }
 
   /* CV buttons — stacked, show text */
@@ -746,12 +770,12 @@ const levelToWidth = (level: string) => {
   .card-wrapper   { width: calc(100% - 1.5rem); margin: 0 0.75rem; }
   .card-body      { gap: 0.6rem; padding: 0.85rem 0.75rem 0.6rem; }
   .card-photo-col { width: 84px; }
-  .ascii-avatar   { font-size: 0.54rem; }
+  .ascii-avatar   { font-size: 0.17rem; }
   .footer-right   { display: none; }
 }
 
 @media (max-width: 360px) {
-  .ascii-avatar { font-size: 0.46rem; }
+  .ascii-avatar { font-size: 0.15rem; }
   .flip-btn span:nth-child(3) { display: none; }
 }
 </style>

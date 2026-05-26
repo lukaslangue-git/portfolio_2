@@ -6,6 +6,7 @@ import Hero from '../components/sections/Hero.astro';
 import About from '../components/sections/About.astro';
 import Formation from '../components/sections/Formation.astro';
 import Experience from '../components/sections/Experience.astro';
+import Skills from '../components/sections/Skills.astro';
 import Projects from '../components/sections/Projects.astro';
 import Contact from '../components/sections/Contact.astro';
 
@@ -21,6 +22,7 @@ import { formations } from '../data/formations';
   <main class="main-content">
     <Hero profile={profile} />
     <About profile={profile} />
+    <Skills />
     <Formation formations={formations} />
     <Experience experiences={experiences} />
     <Projects projects={projects} />

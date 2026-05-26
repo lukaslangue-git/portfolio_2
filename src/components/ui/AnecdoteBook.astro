@@ -5,7 +5,6 @@ interface Props {
 const { id } = Astro.props;
 ---
 
-<!-- Trigger button (placed inline in parent component) -->
 <span class="ab-root" data-ab-id={id}>
   <button class="ab-trigger" id={`ab-btn-${id}`} aria-label="Lire l'anecdote" title="Anecdote">
     <span class="ab-pulse"></span>
@@ -16,31 +15,40 @@ const { id } = Astro.props;
   </button>
 </span>
 
-<!-- Book wrapper (hidden by default, teleported to <body> on open) -->
 <div class="ab-wrapper" id={`ab-wrapper-${id}`} data-ab-id={id} aria-hidden="true">
   <div class="ab-inner">
 
-    <!-- Decorative page stacks (visible when open, simulates open book) -->
-    <div class="ab-pages-before">
-      <span></span><span></span><span></span>
-    </div>
-    <div class="ab-pages-after">
-      <span></span><span></span><span></span>
-    </div>
+    <div class="ab-pages-before"><span></span><span></span><span></span></div>
+    <div class="ab-pages-after"><span></span><span></span><span></span></div>
+ 
 
-    <!-- Left half background (back of open cover) -->
-    <div class="ab-left-bg"></div>
-
-    <!-- Right page -->
+    <!-- Right page (anecdote right content, revealed after all pages turn) -->
     <div class="ab-right-page">
       <div class="ab-page-content">
         <slot name="right" />
       </div>
     </div>
 
-    <!-- Cover (right half when closed → flips left when open) -->
+    <!-- 4 regular blank pages (turn and fade out) -->
+    <div class="ab-blank-page" style="z-index:18;"><div class="ab-bp-front"></div><div class="ab-bp-back"></div></div>
+    <div class="ab-blank-page" style="z-index:16;"><div class="ab-bp-front"></div><div class="ab-bp-back"></div></div>
+    <div class="ab-blank-page" style="z-index:14;"><div class="ab-bp-front"></div><div class="ab-bp-back"></div></div>
+    <div class="ab-blank-page" style="z-index:12;"><div class="ab-bp-front"></div><div class="ab-bp-back"></div></div>
+
+    <!-- Reveal page: blank front, LEFT CONTENT on back face.
+         Turns last — its back face lands on the left side, revealing the anecdote left page.
+         Does NOT fade out (no opacity transition). -->
+    <div class="ab-blank-page ab-reveal" style="z-index:10;">
+      <div class="ab-bp-front"></div>
+      <div class="ab-reveal-back">
+        <div class="ab-page-content">
+          <slot name="left" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Cover: dark ANECDOTE front + white back -->
     <div class="ab-cover" id={`ab-cover-${id}`}>
-      <!-- Front face: "ANECDOTE" -->
       <div class="ab-face ab-face-front">
         <div class="ab-cover-ornament">
           <div class="ab-orn-line"></div>
@@ -54,19 +62,12 @@ const { id } = Astro.props;
           <div class="ab-orn-line ab-orn-short"></div>
         </div>
       </div>
-      <!-- Back face: left page content -->
-      <div class="ab-face ab-face-back">
-        <div class="ab-page-content">
-          <slot name="left" />
-        </div>
-      </div>
+      <div class="ab-face ab-face-back-white"></div>
     </div>
 
-    <!-- Spine shadow -->
     <div class="ab-spine"></div>
   </div>
 
-  <!-- Close button -->
   <button class="ab-close-btn" id={`ab-close-${id}`} aria-label="Fermer l'anecdote">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16" aria-hidden="true">
       <line x1="18" y1="6" x2="6" y2="18"/>
@@ -75,320 +76,335 @@ const { id } = Astro.props;
   </button>
 </div>
 
+<!-- Mobile panel — replaces the book on small screens -->
+<div class="ab-mpanel" id={`ab-mpanel-${id}`} aria-hidden="true">
+  <div class="ab-mpanel-card">
+    <div class="ab-mpanel-topbar">
+      <div class="ab-mpanel-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        <span>Anecdote</span>
+      </div>
+      <button class="ab-mpanel-close" id={`ab-mclose-${id}`} aria-label="Fermer l'anecdote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="ab-mpanel-body" id={`ab-mbody-${id}`}></div>
+  </div>
+</div>
+
 <style>
   /* ── Trigger ─────────────────────────────────────────── */
   .ab-root {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-flex; align-items: center; justify-content: center;
     position: relative;
   }
-
   .ab-trigger {
-    position: relative;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
+    position: relative; width: 38px; height: 38px; border-radius: 50%;
     border: 1.5px solid rgba(61,206,255,0.55);
-    background: rgba(61,206,255,0.08);
-    color: #3dceff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: rgba(61,206,255,0.08); color: #3dceff;
+    display: flex; align-items: center; justify-content: center;
     cursor: pointer;
     transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
-    overflow: visible;
-    flex-shrink: 0;
+    overflow: visible; flex-shrink: 0;
   }
-
   .ab-trigger:hover {
-    border-color: rgba(61,206,255,0.9);
-    background: rgba(61,206,255,0.18);
+    border-color: rgba(61,206,255,0.9); background: rgba(61,206,255,0.18);
     box-shadow: 0 0 14px rgba(61,206,255,0.35);
   }
-
   .ab-pulse {
-    position: absolute;
-    inset: -5px;
-    border-radius: 50%;
+    position: absolute; inset: -5px; border-radius: 50%;
     border: 1.5px solid rgba(61,206,255,0.45);
-    animation: ab-pulse 2.4s ease-out infinite;
-    pointer-events: none;
+    animation: ab-pulse 2.4s ease-out infinite; pointer-events: none;
   }
-
   @keyframes ab-pulse {
     0%   { transform: scale(0.85); opacity: 0.9; }
     65%  { transform: scale(1.5);  opacity: 0;   }
     100% { transform: scale(1.5);  opacity: 0;   }
   }
 
-  /* ── Wrapper (hidden by default) ─────────────────────── */
+  /* ── Wrapper ─────────────────────────────────────────── */
   .ab-wrapper {
-    display: none;
-    position: relative;
-    perspective: 2200px;
+    display: none; position: relative; perspective: 2000px;
   }
-
   .ab-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    border-radius: 4px;
-    overflow: visible;
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d; border-radius: 4px; overflow: visible;
   }
 
-  /* ── Left bg (back of open cover) ───────────────────── */
-  .ab-left-bg {
-    position: absolute;
-    left: 0; top: 0;
-    width: 50%; height: 100%;
-    background: linear-gradient(150deg, #0e2040 0%, #0a1628 55%, #06060f 100%);
+  /* ── Left cover overlay (dark, hides left side until book opens) ── */
+  .ab-left-cover {
+    position: absolute; left: 0; top: 0; width: 50%; height: 100%;
+    background: linear-gradient(155deg, #0e2040 0%, #0b1a32 45%, #180a2e 100%);
     border-radius: 3px 0 0 3px;
-    box-shadow: inset -6px 0 12px rgba(0,0,0,0.35);
+    z-index: 21;
+    pointer-events: none;
+    /* fades out when ab-is-open is added to wrapper */
+    transition: opacity 0.5s ease 0.3s;
   }
+  .ab-wrapper.ab-is-open .ab-left-cover { opacity: 0; }
 
   /* ── Right page ──────────────────────────────────────── */
   .ab-right-page {
-    position: absolute;
-    right: 0; top: 0;
-    width: 50%; height: 100%;
-    background: #f7f4ee;
-    border-radius: 0 3px 3px 0;
+    position: absolute; right: 0; top: 0; width: 50%; height: 100%;
+    background: #f7f4ee; border-radius: 0 3px 3px 0;
     box-shadow: inset 6px 0 10px rgba(0,0,0,0.08);
+    overflow: hidden; z-index: 1;
+  }
+
+  /* ── Regular blank pages (turn and fade) ─────────────── */
+  .ab-blank-page {
+    position: absolute; right: 0; top: 0; width: 50%; height: 100%;
+    transform-origin: left center; transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(.645,.045,.355,1),
+                opacity 0.4s ease 0.5s;
+  }
+  .ab-blank-page.ab-turned {
+    transform: rotateY(-180deg);
+    opacity: 0;
+  }
+
+  /* ── Reveal page override: no fade, stays visible ───── */
+  .ab-blank-page.ab-reveal {
+    transition: transform 0.6s cubic-bezier(.645,.045,.355,1);
+    /* No opacity transition */
+  }
+  .ab-blank-page.ab-reveal.ab-turned {
+    transform: rotateY(-180deg);
+    opacity: 1; /* stays visible — back face shows left content */
+  }
+
+  /* ── Page faces (shared) ─────────────────────────────── */
+  .ab-bp-front, .ab-bp-back {
+    position: absolute; inset: 0; background: #f7f4ee;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .ab-bp-front {
+    border-radius: 0 3px 3px 0;
+    box-shadow: inset 6px 0 10px rgba(0,0,0,0.07);
+  }
+  .ab-bp-back {
+    transform: rotateY(180deg);
+    border-radius: 3px 0 0 3px;
+    box-shadow: inset -4px 0 8px rgba(0,0,0,0.05);
+  }
+
+  /* ── Reveal page back face (carries left content) ────── */
+  .ab-reveal-back {
+    position: absolute; inset: 0; background: #f7f4ee;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    transform: rotateY(180deg);
+    border-radius: 3px 0 0 3px;
+    box-shadow: inset -4px 0 8px rgba(0,0,0,0.05);
     overflow: hidden;
   }
 
   /* ── Cover ───────────────────────────────────────────── */
   .ab-cover {
-    position: absolute;
-    left: 50%; top: 0;
-    width: 50%; height: 100%;
-    transform-origin: left center;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+    position: absolute; left: 50%; top: 0; width: 50%; height: 100%;
+    transform-origin: left center; transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(.645,.045,.355,1), opacity 0.4s ease;
     z-index: 20;
   }
-
-  .ab-cover.ab-opened {
-    transform: rotateY(-180deg);
-  }
+  .ab-cover.ab-opened { transform: rotateY(-180deg); }
 
   .ab-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
     overflow: hidden;
   }
-
   .ab-face-front {
     background: linear-gradient(155deg, #0e2040 0%, #0b1a32 45%, #180a2e 100%);
-    border-radius: 0 3px 3px 0;
-    border-left: 3px solid rgba(0,0,0,0.25);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: 0 3px 3px 0; border-left: 3px solid rgba(0,0,0,0.25);
+    display: flex; align-items: center; justify-content: center;
   }
-
-  .ab-face-back {
-    transform: rotateY(180deg);
-    background: #f7f4ee;
-    border-radius: 3px 0 0 3px;
-    box-shadow: inset -6px 0 10px rgba(0,0,0,0.07);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+  .ab-face-back-white {
+    transform: rotateY(180deg); background: #f7f4ee;
+    border-radius: 3px 0 0 3px; box-shadow: inset -4px 0 8px rgba(0,0,0,0.06);
   }
 
   /* ── Cover ornament ──────────────────────────────────── */
   .ab-cover-ornament {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 2rem 1.5rem;
-    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px; padding: 2rem 1.5rem; text-align: center;
   }
-
   .ab-orn-line {
-    width: 55%;
-    height: 1px;
+    width: 55%; height: 1px;
     background: linear-gradient(to right, transparent, rgba(255,200,80,0.65), transparent);
   }
-
   .ab-orn-short { width: 25%; }
-
   .ab-cover-label {
     font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: clamp(0.7rem, 1.2vw, 1rem);
-    font-weight: 400;
-    letter-spacing: 0.55em;
-    color: rgba(255,200,80,0.85);
-    text-transform: uppercase;
-    margin-left: 0.55em;
+    font-size: clamp(0.7rem, 1.2vw, 1rem); font-weight: 400;
+    letter-spacing: 0.55em; color: rgba(255,200,80,0.85);
+    text-transform: uppercase; margin-left: 0.55em;
   }
 
-  /* ── Page content (both pages) ───────────────────────── */
+  /* ── Page content ────────────────────────────────────── */
   .ab-page-content {
-    width: 100%;
-    height: 100%;
-    padding: clamp(1rem, 2.5vw, 2rem);
-    overflow: auto;
-    box-sizing: border-box;
+    width: 100%; height: 100%; padding: clamp(1rem, 2.5vw, 2rem);
+    overflow: auto; box-sizing: border-box;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(0.82rem, 1.1vw, 0.95rem);
-    line-height: 1.75;
-    color: #2a2520;
+    font-size: clamp(0.82rem, 1.1vw, 0.95rem); line-height: 1.75; color: #2a2520;
   }
-
-  .ab-page-content :global(h2),
-  .ab-page-content :global(h3) {
-    font-family: Georgia, serif;
-    font-weight: 700;
-    color: #1a1530;
-    margin-bottom: 0.6rem;
-    line-height: 1.3;
+  .ab-page-content :global(h2), .ab-page-content :global(h3) {
+    font-family: Georgia, serif; font-weight: 700;
+    color: #1a1530; margin-bottom: 0.6rem; line-height: 1.3;
   }
-
   .ab-page-content :global(h2) { font-size: clamp(1rem, 1.5vw, 1.25rem); }
   .ab-page-content :global(h3) { font-size: clamp(0.9rem, 1.2vw, 1.05rem); }
-
-  .ab-page-content :global(p) {
-    margin-bottom: 0.7rem;
-  }
-
+  .ab-page-content :global(p)  { margin-bottom: 0.7rem; }
   .ab-page-content :global(strong) { color: #1a1530; }
-
-  .ab-page-content :global(img) {
-    max-width: 100%;
-    height: auto;
-    border-radius: 6px;
-    margin: 0.5rem 0;
-  }
-
-  .ab-page-content :global(.ab-icon) {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: #3a3060;
-  }
 
   /* ── Spine ───────────────────────────────────────────── */
   .ab-spine {
-    position: absolute;
-    left: 50%; top: 0;
-    width: 6px; height: 100%;
+    position: absolute; left: 50%; top: 0; width: 6px; height: 100%;
     transform: translateX(-50%);
     background: linear-gradient(to right,
-      rgba(0,0,0,0.45) 0%,
-      rgba(0,0,0,0.15) 40%,
-      rgba(255,255,255,0.06) 55%,
-      rgba(0,0,0,0.25) 100%
+      rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 40%,
+      rgba(255,255,255,0.06) 55%, rgba(0,0,0,0.25) 100%
     );
-    z-index: 25;
-    pointer-events: none;
+    z-index: 25; pointer-events: none;
   }
 
-  /* ── Page stacks (open-book edge effect) ─────────────── */
-  .ab-pages-before,
-  .ab-pages-after {
-    position: absolute;
-    top: 2%; height: 96%;
-    display: flex;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0;
+  /* ── Page stack edges ────────────────────────────────── */
+  .ab-pages-before, .ab-pages-after {
+    position: absolute; top: 2%; height: 96%; display: flex;
+    z-index: 0; pointer-events: none; opacity: 0;
     transition: opacity 0.35s ease 0.55s;
   }
-
-  .ab-pages-before {
-    left: -1px;
-    flex-direction: row-reverse;
+  .ab-pages-before { left: -1px; flex-direction: row-reverse; }
+  .ab-pages-after  { right: -1px; flex-direction: row; }
+  .ab-pages-before span, .ab-pages-after span {
+    display: block; width: 5px; height: 100%; border-radius: 1px;
   }
-
-  .ab-pages-after {
-    right: -1px;
-    flex-direction: row;
-  }
-
-  .ab-pages-before span,
-  .ab-pages-after span {
-    display: block;
-    width: 5px;
-    height: 100%;
-    border-radius: 1px;
-  }
-
   .ab-pages-before span:nth-child(1) { background: #e2ddd5; margin-right: 1px; }
   .ab-pages-before span:nth-child(2) { background: #d4cec5; margin-right: 1px; }
   .ab-pages-before span:nth-child(3) { background: #c6bfb4; }
-
-  .ab-pages-after span:nth-child(1) { background: #e2ddd5; margin-left: 1px; }
-  .ab-pages-after span:nth-child(2) { background: #d4cec5; margin-left: 1px; }
-  .ab-pages-after span:nth-child(3) { background: #c6bfb4; }
-
+  .ab-pages-after  span:nth-child(1) { background: #e2ddd5; margin-left: 1px; }
+  .ab-pages-after  span:nth-child(2) { background: #d4cec5; margin-left: 1px; }
+  .ab-pages-after  span:nth-child(3) { background: #c6bfb4; }
   .ab-wrapper.ab-is-open .ab-pages-before,
-  .ab-wrapper.ab-is-open .ab-pages-after {
-    opacity: 1;
-  }
+  .ab-wrapper.ab-is-open .ab-pages-after { opacity: 1; }
 
   /* ── Close button ────────────────────────────────────── */
   .ab-close-btn {
-    position: absolute;
-    top: 10px; right: 10px;
-    width: 34px; height: 34px;
-    border-radius: 50%;
+    position: absolute; top: 10px; right: 10px;
+    width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid rgba(0,0,0,0.18);
-    background: rgba(255,255,255,0.92);
-    color: #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: rgba(255,255,255,0.92); color: #333;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 100;
+    opacity: 0; pointer-events: none;
+    /* ab-is-open added at 700ms; reveal page lands at ~3200ms → delay = 3200-700 = 2500ms */
+    transition: opacity 0.3s ease 2.5s, background 0.2s, box-shadow 0.2s;
+  }
+  .ab-wrapper.ab-is-open .ab-close-btn { opacity: 1; pointer-events: auto; }
+  .ab-close-btn:hover { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+
+  /* ── Mobile panel ────────────────────────────────────── */
+  .ab-mpanel {
+    display: none;
+    position: fixed; inset: 0; z-index: 1004;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+    padding: 1.25rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .ab-mpanel.ab-m-open { opacity: 1; pointer-events: auto; }
+
+  .ab-mpanel-card {
+    background: #0d1526;
+    border: 1px solid rgba(61,206,255,0.18);
+    border-radius: 16px;
+    width: 100%; max-width: 420px;
+    max-height: 82vh;
+    display: flex; flex-direction: column;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(61,206,255,0.06);
+    overflow: hidden;
+  }
+
+  .ab-mpanel-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 1.1rem 0.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0;
+  }
+  .ab-mpanel-header {
+    display: flex; align-items: center; gap: 0.55rem;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(61,206,255,0.75);
+  }
+  .ab-mpanel-close {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.55);
+    display: flex; align-items: center; justify-content: center;
     cursor: pointer;
-    z-index: 100;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease 0.85s, background 0.2s, box-shadow 0.2s;
+    transition: background 0.18s, color 0.18s;
+  }
+  .ab-mpanel-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  .ab-mpanel-body {
+    display: flex; flex-direction: column; gap: 0;
+    overflow-y: auto; flex: 1;
+    padding: 1rem;
+    scrollbar-width: thin; scrollbar-color: rgba(61,206,255,0.2) transparent;
   }
 
-  .ab-wrapper.ab-is-open .ab-close-btn {
-    opacity: 1;
-    pointer-events: auto;
+  .ab-mpanel-section {
+    padding: 1rem 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.88rem; line-height: 1.78; color: rgba(255,255,255,0.78);
   }
+  .ab-mpanel-section + .ab-mpanel-section {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .ab-mpanel-section :global(h2), .ab-mpanel-section :global(h3) {
+    font-family: Georgia, serif; font-weight: 700;
+    color: rgba(255,255,255,0.95); margin-bottom: 0.6rem; font-size: 0.95rem;
+  }
+  .ab-mpanel-section :global(p) { margin-bottom: 0.55rem; }
+  .ab-mpanel-section :global(p:last-child) { margin-bottom: 0; }
+  .ab-mpanel-section :global(strong) { color: #3dceff; font-weight: 600; }
 
-  .ab-close-btn:hover {
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-  }
+  @media (max-width: 768px) { .ab-mpanel { display: flex; } }
 </style>
 
 <script>
-  // Module-level singleton — runs once per page (Astro deduplicates scripts)
   type Instance = { open: () => void; close: () => void };
 
   const instances = new Map<string, Instance>();
   let currentId: string | null = null;
 
-  // Shared backdrop
   const bd = document.createElement('div');
   bd.id = 'ab-backdrop';
-  bd.style.display     = 'none';
-  bd.style.position    = 'fixed';
-  bd.style.inset       = '0';
-  bd.style.background  = 'rgba(0,0,0,0.88)';
-  bd.style.zIndex      = '1003';
-  bd.style.cursor      = 'default';
-  bd.style.opacity     = '0';
-  bd.style.transition  = 'opacity 0.35s ease';
+  Object.assign(bd.style, {
+    display: 'none', position: 'fixed', inset: '0',
+    background: 'rgba(0,0,0,0.85)', zIndex: '1003',
+    cursor: 'default', opacity: '0', transition: 'opacity 0.35s ease',
+  });
   document.body.appendChild(bd);
 
   bd.addEventListener('click', () => {
     if (currentId) instances.get(currentId)?.close();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && currentId) instances.get(currentId)?.close();
+    if (e.key !== 'Escape' || !currentId) return;
+    const mpanel = document.getElementById(`ab-mpanel-${currentId}`);
+    if (mpanel?.classList.contains('ab-m-open')) {
+      mpanel.classList.remove('ab-m-open');
+      document.body.style.overflow = '';
+      currentId = null;
+    } else {
+      instances.get(currentId)?.close();
+    }
   });
 
   function registerAll() {
@@ -396,40 +412,65 @@ const { id } = Astro.props;
       const id = root.dataset.abId!;
       if (instances.has(id)) return;
 
-      const btn     = document.getElementById(`ab-btn-${id}`)     as HTMLElement | null;
-      const wrapper = document.getElementById(`ab-wrapper-${id}`) as HTMLElement | null;
-      const cover   = document.getElementById(`ab-cover-${id}`)   as HTMLElement | null;
-      const closeBtn= document.getElementById(`ab-close-${id}`)   as HTMLElement | null;
+      const btn      = document.getElementById(`ab-btn-${id}`)     as HTMLElement | null;
+      const wrapper  = document.getElementById(`ab-wrapper-${id}`) as HTMLElement | null;
+      const cover    = document.getElementById(`ab-cover-${id}`)   as HTMLElement | null;
+      const closeBtn = document.getElementById(`ab-close-${id}`)   as HTMLElement | null;
       if (!btn || !wrapper || !cover) return;
 
-      let origParent:    HTMLElement | null = null;
-      let origSibling:   Element    | null = null;
+      let origParent:  HTMLElement | null = null;
+      let origSibling: Element    | null = null;
       let origBtnDocCX = 0, origBtnDocCY = 0, origBtnW = 0;
       let exTop = 0, exLeft = 0, exW = 0, exH = 0;
-      let openTimer:  ReturnType<typeof setTimeout> | null = null;
-      let closeTimer: ReturnType<typeof setTimeout> | null = null;
+      const timers: ReturnType<typeof setTimeout>[] = [];
+
+      function t(fn: () => void, ms: number) {
+        timers.push(setTimeout(fn, ms));
+      }
+      function clearTimers() { timers.forEach(clearTimeout); timers.length = 0; }
+
+      function getBlanks() {
+        return Array.from(wrapper!.querySelectorAll<HTMLElement>('.ab-blank-page'));
+      }
+      function getReveal() {
+        return wrapper!.querySelector<HTMLElement>('.ab-blank-page.ab-reveal');
+      }
+      function getLeftCover() {
+        return wrapper!.querySelector<HTMLElement>('.ab-left-cover');
+      }
+
+      function resetBlanks() {
+        getBlanks().forEach((p, i) => {
+          p.classList.remove('ab-turned');
+          p.style.cssText = `z-index:${18 - i * 2}`;
+        });
+      }
 
       function restoreWrapper() {
-        wrapper.style.cssText = '';
-        cover.classList.remove('ab-opened');
-        wrapper.classList.remove('ab-is-open');
+        cover!.style.cssText = '';
+        cover!.classList.remove('ab-opened');
+        wrapper!.classList.remove('ab-is-open');
+        wrapper!.style.cssText = '';
         bd.style.display = 'none';
         bd.style.opacity = '0';
+        bd.style.transition = 'opacity 0.35s ease';
+        const lc = getLeftCover();
+        if (lc) lc.style.cssText = '';
+        resetBlanks();
         if (origParent) {
           origSibling && origSibling.parentElement === origParent
-            ? origParent.insertBefore(wrapper, origSibling)
-            : origParent.appendChild(wrapper);
+            ? origParent.insertBefore(wrapper!, origSibling)
+            : origParent.appendChild(wrapper!);
         }
         origParent = origSibling = null;
       }
 
       const inst: Instance = {
         open() {
-          // Close any other open book first
           if (currentId && currentId !== id) instances.get(currentId)?.close();
           currentId = id;
 
-          const r = btn.getBoundingClientRect();
+          const r = btn!.getBoundingClientRect();
           origBtnDocCX = r.left + r.width  / 2 + window.scrollX;
           origBtnDocCY = r.top  + r.height / 2 + window.scrollY;
           origBtnW = r.width;
@@ -439,85 +480,164 @@ const { id } = Astro.props;
           exTop  = (window.innerHeight - exH) / 2;
           exLeft = (window.innerWidth  - exW) / 2;
 
-          origParent  = wrapper.parentElement as HTMLElement;
-          origSibling = wrapper.nextElementSibling;
-          document.body.appendChild(wrapper);
+          origParent  = wrapper!.parentElement as HTMLElement;
+          origSibling = wrapper!.nextElementSibling;
+          document.body.appendChild(wrapper!);
 
-          // Backdrop on
           bd.style.display = 'block';
           document.body.style.overflow = 'hidden';
           requestAnimationFrame(() => { bd.style.opacity = '1'; });
 
-          // Set wrapper to final expanded size, no transition
-          wrapper.style.cssText = [
+          wrapper!.style.cssText = [
             'display:block', 'position:fixed',
             `top:${exTop}px`, `left:${exLeft}px`,
             `width:${exW}px`, `height:${exH}px`,
             'z-index:1004', 'opacity:1', 'transition:none',
           ].join(';');
 
-          // FLIP: inverse transform from button
           const scale = origBtnW / exW;
-          const tx    = (r.left + r.width / 2)  - (exLeft + exW / 2);
+          const tx    = (r.left + r.width  / 2) - (exLeft + exW / 2);
           const ty    = (r.top  + r.height / 2) - (exTop  + exH / 2);
-          wrapper.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`;
+          wrapper!.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`;
 
-          // Animate to final
           requestAnimationFrame(() => requestAnimationFrame(() => {
-            wrapper.style.transition = 'transform 0.55s cubic-bezier(0.33,1,0.68,1)';
-            wrapper.style.transform  = 'translate(0,0) scale(1)';
+            wrapper!.style.transition = 'transform 0.65s cubic-bezier(0.33,1,0.68,1)';
+            wrapper!.style.transform  = 'translate(0,0) scale(1)';
 
-            // Cover opens at 60% of expand (330ms)
-            openTimer = setTimeout(() => {
-              openTimer = null;
-              cover.classList.add('ab-opened');
-              wrapper.classList.add('ab-is-open');
-            }, 330);
+            // ── 700ms: cover opens + ab-is-open triggers left-cover fade ──
+            t(() => {
+              cover!.classList.add('ab-opened');
+              wrapper!.classList.add('ab-is-open');
+            }, 700);
+
+            // ── 1750ms: cover fully open, lower its z so it won't block reveal page ──
+            t(() => { cover!.style.zIndex = '2'; }, 1750);
+
+            // ── Pages turn one by one (after cover is fully open) ──
+            // blanks[0-3] are regular (fade out), blanks[4] is reveal (stays visible)
+            // Timeline: 1800, 2000, 2200, 2400, 2600ms (200ms gap, 0.6s flip each)
+            const pageStart = 1800;
+            const pageGap   = 200;
+            [0, 1, 2, 3, 4].forEach(i => {
+              t(() => {
+                const blanks = getBlanks();
+                const b = blanks[i];
+                if (!b) return;
+                b.style.zIndex = '30';
+                b.classList.add('ab-turned');
+                const isReveal = b.classList.contains('ab-reveal');
+                // Regular pages: lower z-index after flip (they fade out anyway)
+                // Reveal page: keep at z=22 (above lowered cover at z=2)
+                t(() => {
+                  if (b) b.style.zIndex = isReveal ? '22' : String(18 - i * 2);
+                }, 700);
+              }, pageStart + i * pageGap);
+            });
+
+            // ── Cover fade: starts after reveal page begins turning ──
+            // Reveal page starts at 2600ms, we fade cover at 2650ms
+            t(() => {
+              cover!.style.transition = 'transform 1s cubic-bezier(.645,.045,.355,1), opacity 0.5s ease';
+              cover!.style.opacity    = '0';
+            }, 2650);
           }));
         },
 
         close() {
           if (!currentId) return;
-          if (openTimer  !== null) { clearTimeout(openTimer);  openTimer  = null; }
-          if (closeTimer !== null) { clearTimeout(closeTimer); closeTimer = null; }
+          clearTimers();
           currentId = null;
 
-          // Close cover + hide stacks
-          wrapper.classList.remove('ab-is-open');
-          cover.classList.remove('ab-opened');
+          // Instantly hide all blank pages (clean state for close animation)
+          getBlanks().forEach(p => {
+            p.style.transition = 'none';
+            p.style.opacity    = '0';
+          });
 
-          // Backdrop fade
-          bd.style.transition = 'opacity 0.45s ease';
-          bd.style.opacity    = '0';
-          document.body.style.overflow = '';
+          // Keep left cover hidden during close
+          const lc = getLeftCover();
+          if (lc) { lc.style.transition = 'none'; lc.style.opacity = '0'; }
 
-          // After cover mostly closed (400ms), reverse FLIP back to button
-          closeTimer = setTimeout(() => {
-            closeTimer = null;
-            const scale = origBtnW / exW;
-            const ocx   = origBtnDocCX - window.scrollX;
-            const ocy   = origBtnDocCY - window.scrollY;
-            const tx    = ocx - (exLeft + exW / 2);
-            const ty    = ocy - (exTop  + exH / 2);
+          wrapper!.classList.remove('ab-is-open');
 
-            wrapper.style.transition = [
-              'transform 0.45s cubic-bezier(0.4,0,0.68,0.06)',
-              'opacity 0.3s ease 0.1s',
-            ].join(',');
-            wrapper.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`;
-            wrapper.style.opacity   = '0';
+          // Restore and close cover (like project book)
+          cover!.style.transition = 'none';
+          cover!.style.zIndex     = '20';
+          cover!.style.opacity    = '1';
 
-            setTimeout(restoreWrapper, 500);
-          }, 400);
+          requestAnimationFrame(() => {
+            cover!.style.transition = 'transform 1s cubic-bezier(.645,.045,.355,1)';
+            cover!.classList.remove('ab-opened');
+
+            bd.style.transition = 'opacity 0.9s ease';
+            bd.style.opacity    = '0';
+            document.body.style.overflow = '';
+
+            // After cover closes (1s + buffer), reverse FLIP
+            t(() => {
+              const scale = origBtnW / exW;
+              const ocx   = origBtnDocCX - window.scrollX;
+              const ocy   = origBtnDocCY - window.scrollY;
+              const tx    = ocx - (exLeft + exW / 2);
+              const ty    = ocy - (exTop  + exH / 2);
+
+              wrapper!.style.transition = [
+                'transform 0.5s cubic-bezier(0.4,0,0.68,0.06)',
+                'opacity 0.35s ease 0.1s',
+              ].join(',');
+              wrapper!.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`;
+              wrapper!.style.opacity   = '0';
+
+              t(restoreWrapper, 600);
+            }, 1050);
+          });
         },
       };
 
+      // ── Mobile panel ───────────────────────────────────────
+      const mpanel = document.getElementById(`ab-mpanel-${id}`) as HTMLElement | null;
+      const mbody  = document.getElementById(`ab-mbody-${id}`)  as HTMLElement | null;
+      const mclose = document.getElementById(`ab-mclose-${id}`) as HTMLElement | null;
+
+      function openMobile() {
+        if (!mpanel || !mbody) return;
+        if (currentId && currentId !== id) instances.get(currentId)?.close();
+        currentId = id;
+
+        const leftEl  = wrapper!.querySelector<HTMLElement>('.ab-reveal-back .ab-page-content');
+        const rightEl = wrapper!.querySelector<HTMLElement>('.ab-right-page .ab-page-content');
+        mbody.innerHTML = '';
+        [leftEl, rightEl].forEach(src => {
+          if (!src) return;
+          const sec = document.createElement('div');
+          sec.className = 'ab-mpanel-section';
+          sec.innerHTML = src.innerHTML;
+          mbody.appendChild(sec);
+        });
+
+        document.body.style.overflow = 'hidden';
+        bd.style.display = 'none';
+        mpanel.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => mpanel.classList.add('ab-m-open'));
+      }
+
+      function closeMobile() {
+        if (!mpanel) return;
+        currentId = null;
+        mpanel.classList.remove('ab-m-open');
+        mpanel.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
       instances.set(id, inst);
-      btn.addEventListener('click', () => inst.open());
+      btn!.addEventListener('click', () => {
+        if (window.innerWidth <= 768) openMobile();
+        else inst.open();
+      });
       closeBtn?.addEventListener('click', (e) => { e.stopPropagation(); inst.close(); });
+      mclose?.addEventListener('click', closeMobile);
     });
   }
 
-  // Run on DOM ready (Astro modules run after DOM)
   registerAll();
 </script>

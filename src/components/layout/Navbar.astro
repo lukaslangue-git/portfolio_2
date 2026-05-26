@@ -75,6 +75,12 @@ const { profile } = Astro.props;
       </a>
     </li>
     <li>
+      <a href="#skills" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="skills">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="text-[0.95rem] font-medium">Compétences</span>
+      </a>
+    </li>
+    <li>
       <a href="#education" class="nav-link flex items-center gap-4 px-[1.125rem] py-[0.875rem] rounded-[0.65rem] no-underline transition-all duration-200 text-[var(--c-text-muted)] relative" data-section="education">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         <span class="text-[0.95rem] font-medium">Formation</span>
@@ -164,7 +170,7 @@ const { profile } = Astro.props;
     transform: translateX(-100%);
     transition: transform 0.3s ease, background-color 0.3s ease;
     width: min(240px, 85vw);
-    padding: 1rem 0.75rem;
+    padding: 4.5rem 0.75rem 1rem;
     gap: 0.4rem;
   }
   #navbar.mobile-open { transform: translateX(0); }
@@ -201,9 +207,9 @@ const { profile } = Astro.props;
 
   document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', (e) => {
-      e.preventDefault();
       const href = (link as HTMLAnchorElement).getAttribute('href');
-      if (href) {
+      if (href?.startsWith('#')) {
+        e.preventDefault();
         const el = document.getElementById(href.replace('#', ''));
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -211,7 +217,7 @@ const { profile } = Astro.props;
     });
   });
 
-  const sections = ['hero', 'about', 'education', 'experience', 'portfolio', 'contact'];
+  const sections = ['hero', 'about', 'skills', 'education', 'experience', 'portfolio', 'contact'];
 
   function updateActiveSection() {
     const scrollPos = window.scrollY + 100;

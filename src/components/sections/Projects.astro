@@ -178,7 +178,7 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
                   {sortedProjects.map((project, idx) => (
                     <div class="toc-item">
                       <span class="project-name">{project.name}</span>
-                      <span class="page-number">Page {idx + 1}</span>
+                      <span class="page-number">{idx + 1}</span>
                     </div>
                   ))}
                 </div>
@@ -230,13 +230,11 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
             return (
               <div class="book-page page-right" id={`page-${pageNum}`} style={`z-index: ${zIndex};`}>
                 <div class="page-front">
-                  <div class="page-content">
-                    <!-- Gallery of previous project -->
-                    <h3 class="gallery-title">{prevProject.name}</h3>
+                  <div class="page-content gallery-page">
                     <div class="project-gallery">
                       {prevProject.images.map((img, imgIdx) => (
                         <div class="gallery-item">
-                          <img src={img} alt={`${prevProject.name} - ${imgIdx + 1}`} onerror="this.src='/cv/img/my-profile-img.jpg'" />
+                          <img src={img} alt={`${prevProject.name} - ${imgIdx + 1}`} onerror="this.src='/cv/img/my-profile-img.png'" />
                         </div>
                       ))}
                     </div>
@@ -284,12 +282,11 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
           {sortedProjects.length > 1 && (
             <div class="book-page page-right" id={`page-${sortedProjects.length + 1}`} style={`z-index: ${20 - sortedProjects.length};`}>
               <div class="page-front">
-                <div class="page-content">
-                  <h3 class="gallery-title">{sortedProjects[sortedProjects.length - 1].name}</h3>
+                <div class="page-content gallery-page">
                   <div class="project-gallery">
                     {sortedProjects[sortedProjects.length - 1].images.map((img, imgIdx) => (
                       <div class="gallery-item">
-                        <img src={img} alt={`${sortedProjects[sortedProjects.length - 1].name} - ${imgIdx + 1}`} onerror="this.src='/cv/img/my-profile-img.jpg'" />
+                        <img src={img} alt={`${sortedProjects[sortedProjects.length - 1].name} - ${imgIdx + 1}`} onerror="this.src='/cv/img/my-profile-img.png'" />
                       </div>
                     ))}
                   </div>
@@ -1020,30 +1017,72 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
 .github-link { background: linear-gradient(135deg, #24292e, #1a1e22); }
 .demo-link { background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); }
 
-.gallery-title { color: var(--color-primary-dark); margin-bottom: 1rem; font-size: 1.2rem; }
+.gallery-page {
+  padding: 0.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
 
 .project-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-height: 0;
 }
 
 .gallery-item {
-  border-radius: 8px;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
-  aspect-ratio: 16/9;
-  background: rgba(0,0,0,0.05);
+  border-radius: 4px;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
 }
+
+.gallery-item:nth-child(odd)  { justify-content: flex-start; }
+.gallery-item:nth-child(even) { justify-content: flex-end; }
 
 .gallery-item img {
-  width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+  transition: opacity 0.2s ease;
 }
 
-.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item:hover img { opacity: 0.82; }
+
+/* Lightbox — :global car créé dynamiquement en JS (pas d'attribut Astro scoped) */
+:global(.gallery-lightbox) {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.93);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  cursor: zoom-out;
+}
+:global(.gallery-lightbox.open) {
+  opacity: 1;
+  pointer-events: auto;
+}
+:global(.gallery-lightbox img) {
+  max-width: 92vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 80px rgba(0,0,0,0.7);
+}
 
 .end-section {
   text-align: center;
@@ -1595,6 +1634,27 @@ const filterTechs = [...techCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).
   });
 
   updateZIndex();
+
+  // Gallery lightbox
+  const lightbox = document.createElement('div');
+  lightbox.className = 'gallery-lightbox';
+  const lbImg = document.createElement('img');
+  lbImg.alt = 'Aperçu';
+  lightbox.appendChild(lbImg);
+  document.body.appendChild(lightbox);
+
+  document.querySelectorAll('.gallery-item img').forEach(img => {
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      lbImg.src = (img as HTMLImageElement).src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
 
   // Mobile filter pills
   const filterBtns = document.querySelectorAll('.filter-pill');

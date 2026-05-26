@@ -50,28 +50,41 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
                   <Fragment slot="left">
                     <h3>L'empoisonnement de l'IA</h3>
                     <p>
-                      Lors de mon stage, j'ai découvert un phénomène troublant&nbsp;:
-                      notre outil d'assistance IA générait des suggestions de code
-                      avec des dépendances obsolètes — parfois avec des CVE critiques.
+                      Lors d'une réunion, notre maître de stage nous a révélé une faille&nbsp;:
+                      <strong>l'empoisonnement irréversible</strong>. En bombardant une IA de prompts
+                      interminables, absurdes, et en la forçant à dire qu'elle a tort, on détruit
+                      sa logique. Elle devient «&nbsp;cassée&nbsp;» et divague définitivement.
+                      Il nous a partagé les scripts exacts qu'il avait utilisés pour piéger Meta AI.
                     </p>
                     <p>
-                      Après investigation, la cause&nbsp;: les données d'entraînement
-                      contenaient des milliers de vieux tutoriels Stack Overflow jamais
-                      mis à jour. L'IA <strong>reproduisait des patterns dangereux</strong>
-                      avec une confiance absolue.
+                      Pendant la pause, mon collègue a voulu tester sur l'IA locale qui tournait
+                      sur sa VM de stage. Il a balancé les textes kilométriques et sans queue ni tête.
+                      L'IA a instantanément disjoncté, répondant des trucs codés totalement hors sujet.
+                      Paniqué — et ignorant que tout stagnait dans la RAM avant d'infecter le stockage
+                      réel — il a éteint son PC normalement.
+                    </p>
+                    <p>
+                      Au redémarrage, miracle&nbsp;: l'IA fonctionnait à nouveau très bien.
+                      Sans le savoir, en éteignant simplement son ordi, il avait vidé la RAM
+                      et réinitialisé la VM avant que le poison ne soit définitivement écrit
+                      sur le disque. <strong>On l'a échappé belle.</strong>
                     </p>
                   </Fragment>
                   <Fragment slot="right">
-                    <h3>Ce que j'en ai retenu</h3>
+                    <h3>À retenir</h3>
                     <p>
-                      On ne peut pas faire confiance aveuglément à un LLM pour la
-                      sécurité des dépendances. J'ai mis en place un audit automatique
-                      (<code>npm audit</code> + Dependabot) sur chaque PR.
+                      L'empoisonnement d'une IA consiste à briser son alignement en la bombardant
+                      de prompts <strong>longs, contradictoires et absurdes</strong> pour la forcer
+                      à valider de mauvaises réponses.
                     </p>
                     <p>
-                      Cette expérience m'a appris à traiter les suggestions IA comme
-                      un <strong>point de départ à vérifier</strong>, pas comme une
-                      vérité absolue — surtout pour tout ce qui touche à la sécurité.
+                      Si ce bruit systémique est enregistré sur le stockage réel, le modèle devient
+                      définitivement «&nbsp;cassé&nbsp;» et divague de manière <strong>irréversible</strong>.
+                    </p>
+                    <p>
+                      En revanche, si l'attaque a lieu en local (ou sur VM), éteindre la machine
+                      permet de vider la RAM et de <strong>volatiliser le poison</strong> avant
+                      qu'il ne soit définitivement inscrit sur le disque dur.
                     </p>
                   </Fragment>
                 </AnecdoteBook>
@@ -95,10 +108,6 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
               <span class="zt-meta-item zt-period">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 {formatPeriod(item.date_debut, item.date_fin, item.en_cours)}
-              </span>
-              <span class="zt-duration">
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                {formatDuration(item.date_debut, item.date_fin, item.en_cours)}
               </span>
             </div>
 

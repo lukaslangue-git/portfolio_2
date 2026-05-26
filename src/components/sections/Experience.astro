@@ -45,7 +45,7 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
           <!-- Card -->
           <div class="zt-card" style="position:relative;">
             {item.id === 1 && (
-              <span style="position:absolute;top:10px;right:10px;z-index:10;">
+              <div style="position:absolute;top:10px;right:10px;z-index:10;">
                 <AnecdoteBook id={`exp-anecdote-${item.id}`}>
                   <Fragment slot="left">
                     <h3>L'empoisonnement de l'IA</h3>
@@ -88,7 +88,7 @@ function formatDuration(dateDebut: string, dateFin: string | null, enCours: bool
                     </p>
                   </Fragment>
                 </AnecdoteBook>
-              </span>
+              </div>
             )}
             <div class={`zt-badge ${item.en_cours ? 'badge-current' : 'badge-done'}`}>
               {item.en_cours ? '● En cours' : '✓ Terminé'}

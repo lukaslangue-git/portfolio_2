@@ -10,10 +10,12 @@ import Skills from '../components/sections/Skills.astro';
 import Projects from '../components/sections/Projects.astro';
 import Contact from '../components/sections/Contact.astro';
 
+import Competences from '../components/sections/Competences.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { experiences } from '../data/experiences';
 import { formations } from '../data/formations';
+import { competences } from '../data/competences';
 ---
 
 <Layout title={`${profile.name} — Portfolio`}>
@@ -24,6 +26,7 @@ import { formations } from '../data/formations';
     <About profile={profile} />
     <Skills />
     <Formation formations={formations} />
+    <Competences competences={competences} />
     <Experience experiences={experiences} />
     <Projects projects={projects} />
     <Contact profile={profile} />
